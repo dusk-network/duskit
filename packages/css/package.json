@@ -9,6 +9,8 @@
   },
   "exports": {
     "./main.css": "./src/main.css",
+    "./tokens.css": "./src/tokens.css",
+    "./fonts.css": "./src/2-base/fonts.css",
     "./src/*": "./src/*",
     "./fonts/*": "./fonts/*"
   },

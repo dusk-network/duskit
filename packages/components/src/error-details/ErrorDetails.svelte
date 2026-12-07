@@ -5,6 +5,8 @@
 
   import { makeClassName } from "@duskit/string";
 
+  import toDisplayText from "../__shared__/toDisplayText";
+
   import "./ErrorDetails.css";
 
   /** @type {ErrorDetailsProps["className"]} */
@@ -22,6 +24,13 @@
   export const getRootElement = () => rootElement;
 
   $: classes = makeClassName(["dusk-error-details", className]);
+  $: message = error
+    ? toDisplayText(
+        typeof error.message === "string"
+          ? error.message
+          : String(error.message ?? ""),
+      )
+    : "";
 </script>
 
 {#if error}
@@ -30,7 +39,7 @@
       {summary}
     </summary>
     <pre class="dusk-error-details__error">
-			{error.message}
+			{message}
 		</pre>
   </details>
 {/if}

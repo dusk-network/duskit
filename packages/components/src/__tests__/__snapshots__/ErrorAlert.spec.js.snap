@@ -40,3 +40,61 @@ exports[`ErrorAlert > should render the \`ErrorAlert\` component 1`] = `
   <!---->
 </div>
 `;
+
+exports[`ErrorAlert > should render the summary and description, moving the error under Details 1`] = `
+<div
+  class="dusk-error-alert dusk-error-alert--gap--medium"
+>
+  <!---->
+  <svg
+    class="dusk-icon dusk-icon--size--default dusk-error-alert__icon"
+    role="graphics-symbol"
+    viewBox="0 0 24 24"
+  >
+    <path
+      d="M20 6.91L17.09 4L12 9.09L6.91 4L4 6.91L9.09 12L4 17.09L6.91 20L12 14.91L17.09 20L20 17.09L14.91 12L20 6.91Z"
+    />
+    <!---->
+  </svg>
+  
+  <!---->
+   
+  <div
+    class="dusk-error-alert__text"
+  >
+    <b
+      class="dusk-error-alert__summary"
+    >
+      Some error summary
+    </b>
+     
+    <p
+      class="dusk-error-alert__description"
+    >
+      The node rejected the transaction.
+    </p>
+  </div>
+   
+  <!---->
+  <details
+    class="dusk-error-details dusk-error-alert__error-details"
+  >
+    <summary
+      class="dusk-error-details__summary"
+    >
+      Details
+    </summary>
+     
+    <pre
+      class="dusk-error-details__error"
+    >
+      
+			refused \\u202e0001\\u202c
+		
+    </pre>
+  </details>
+  
+  <!---->
+  <!---->
+</div>
+`;
