@@ -1,5 +1,3 @@
-import { identity, isNil, isType, isUndefined, skipIf } from "lamb";
-
 /** @import {HttpTransport as HttpTransportType} from ".." */
 
 /** @typedef {import("..").HttpTransportBody} HttpTransportBody */
@@ -10,9 +8,7 @@ import { identity, isNil, isType, isUndefined, skipIf } from "lamb";
 /** @typedef {import("..").HttpTransportSearchParams} HttpTransportSearchParams */
 
 /** @type {(v: any) => v is Record<string, any>} */
-const isObject = isType("Object");
-
-const skipUndefineds = skipIf(isUndefined);
+const isObject = (v) => Object.prototype.toString.call(v) === "[object Object]";
 
 /**
  * @param {Headers} commonHeaders
@@ -29,7 +25,7 @@ function mergeHeaders(commonHeaders, userHeaders) {
         : Object.entries(userHeaders);
 
   for (const [key, value] of entries) {
-    if (isNil(value)) {
+    if (value === null || value === undefined) {
       result.delete(key);
     } else {
       result.set(key, value);
@@ -58,7 +54,7 @@ class HttpTransport {
     this.#headers = new Headers(headers);
     this.#errorTransformer = errorTransformer;
     this.#fetchImplementation = fetchImplementation;
-    this.#responseTransformer = responseTransformer ?? identity;
+    this.#responseTransformer = responseTransformer ?? ((response) => response);
   }
 
   /** @type {string} */
@@ -94,14 +90,17 @@ class HttpTransport {
     }
 
     const fetchImplementation = this.#fetchImplementation ?? globalThis.fetch;
+    const init = {
+      body: isObject(body) ? JSON.stringify(body) : body,
+      headers: headers ? mergeHeaders(this.#headers, headers) : this.#headers,
+      method,
+      signal,
+    };
     const result = fetchImplementation(
       url,
-      skipUndefineds({
-        body: isObject(body) ? JSON.stringify(body) : body,
-        headers: headers ? mergeHeaders(this.#headers, headers) : this.#headers,
-        method,
-        signal,
-      }),
+      Object.fromEntries(
+        Object.entries(init).filter(([, value]) => value !== undefined),
+      ),
     ).then(this.#responseTransformer);
 
     return this.#errorTransformer

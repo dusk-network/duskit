@@ -5,7 +5,6 @@
 
   /* eslint-disable svelte/infinite-reactive-loop */
 
-  import { areSVZ } from "lamb";
   import { onDestroy } from "svelte";
 
   /**
@@ -32,7 +31,8 @@
     if (generator) {
       const newValue = generator();
 
-      if (!areSVZ(value, newValue)) {
+      // SameValueZero
+      if (!Object.is(value, newValue) && value !== newValue) {
         value = newValue;
       }
     }

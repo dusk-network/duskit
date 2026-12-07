@@ -1,5 +1,3 @@
-import { areSVZ } from "lamb";
-
 import {
   NOTIFICATION_EVENT_KEY,
   NOTIFICATION_NAMESPACE_CHANGE_EVENT_KEY,
@@ -18,7 +16,12 @@ class NotificationEmitter extends EventTarget {
    */
   bounded(getIdentity) {
     const snapshot = getIdentity();
-    const isValid = () => areSVZ(snapshot, getIdentity());
+    const isValid = () => {
+      const identity = getIdentity();
+
+      // SameValueZero
+      return Object.is(snapshot, identity) || snapshot === identity;
+    };
 
     /** @param {"panel" | "toast"} type */
     const warnDiscarded = (type) => {

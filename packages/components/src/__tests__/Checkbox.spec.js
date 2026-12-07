@@ -1,6 +1,5 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
-import { skipIn } from "lamb";
 
 import { Checkbox } from "../..";
 
@@ -27,9 +26,8 @@ describe("Checkbox", () => {
   });
 
   it("should generate an id if it's not received by props", () => {
-    const { component } = render(Checkbox, {
-      props: { ...skipIn(baseProps, ["id"]) },
-    });
+    const { id, ...props } = baseProps;
+    const { component } = render(Checkbox, { props });
     const element = component.getRootElement();
 
     expect(element).toHaveAttribute("id", "dusk-checkbox-some-generated-id");

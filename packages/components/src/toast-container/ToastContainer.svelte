@@ -13,7 +13,6 @@
    */
 
   import { makeClassName } from "@duskit/string";
-  import { skip, skipIn } from "lamb";
   import { onDestroy } from "svelte";
   import { flip } from "svelte/animate";
   import { SvelteMap, SvelteSet } from "svelte/reactivity";
@@ -62,7 +61,8 @@
   /** @type {SvelteMap<string, ToastState>} */
   const timeMap = new SvelteMap();
 
-  const getNotificationProps = skip(["id", "timeout"]);
+  /** @param {import("../__shared__/notifications").NotificationToastItem} toast */
+  const getNotificationProps = ({ id, timeout, ...props }) => props;
 
   /** @param {boolean} isPaused */
   const setPaused = (isPaused) => {
@@ -203,7 +203,8 @@
     for (const id of timeMap.keys()) {
       if (!currentIds.has(id)) {
         timeMap.delete(id);
-        decayProgresses = skipIn(decayProgresses, [id]);
+        decayProgresses = { ...decayProgresses };
+        delete decayProgresses[id];
       }
     }
 

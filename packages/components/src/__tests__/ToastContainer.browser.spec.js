@@ -9,7 +9,6 @@ import {
   it,
   vi,
 } from "vitest";
-import { apply, collect, compose, pluck } from "lamb";
 
 import { DEFAULT_ANIM_DURATION } from "../__shared__/constants";
 
@@ -38,11 +37,6 @@ function dispatchPointerEvent(target, type, init) {
   });
   target.dispatchEvent(event);
 }
-
-const getMinAndMaxTimeouts = compose(
-  collect([apply(Math.min), apply(Math.max)]),
-  pluck("timeout"),
-);
 
 describe("ToastContainer", () => {
   const DEFAULT_TIMEOUT = 5000;
@@ -88,7 +82,9 @@ describe("ToastContainer", () => {
   ];
 
   const toastsInBaseData = baseData.filter((item) => item.mode === "toast");
-  const [minTimeout, maxTimeout] = getMinAndMaxTimeouts(toastsInBaseData);
+  const timeouts = toastsInBaseData.map(({ timeout }) => timeout);
+  const minTimeout = Math.min(...timeouts);
+  const maxTimeout = Math.max(...timeouts);
   const firstToDisappearIdxs = toastsInBaseData.reduce(
     (result, current, idx) => {
       if (current.timeout === minTimeout) {

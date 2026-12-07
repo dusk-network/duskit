@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { mdiAbTesting, mdiFolderOutline } from "@mdi/js";
-import { skipIn } from "lamb";
 
 import { getAsHTMLElement } from "@duskit/test-helpers";
 
@@ -113,7 +112,7 @@ describe("AnchorButton", () => {
 
   it("should be able to render a `AnchorButton` without a text", () => {
     const propsA = { ...baseProps, text: "" };
-    const propsB = skipIn(baseProps, ["text"]);
+    const { text, ...propsB } = baseProps;
     const resultA = render(AnchorButton, { ...baseOptions, props: propsA });
     const resultB = render(AnchorButton, { ...baseOptions, props: propsB });
 

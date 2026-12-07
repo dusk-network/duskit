@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { allOf, isType } from "lamb";
 
 import { failureToRejection } from "../../";
 
@@ -15,11 +14,10 @@ describe("failureToRejection", () => {
     await expect(result).rejects.toMatchObject({
       cause: response,
       message: expect.toSatisfy(
-        allOf([
-          isType("String"),
-          (v) => v.includes(response.status),
-          (v) => v.includes(response.statusText),
-        ]),
+        (v) =>
+          typeof v === "string" &&
+          v.includes(String(response.status)) &&
+          v.includes(response.statusText),
       ),
     });
   });

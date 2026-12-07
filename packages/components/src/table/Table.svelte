@@ -13,7 +13,6 @@
 
   import { mdiArrowDownBold, mdiArrowUpBold, mdiArrowUpDown } from "@mdi/js";
   import { createEventDispatcher } from "svelte";
-  import { getKey, sort, sorterDesc } from "lamb";
 
   import { makeClassName } from "@duskit/string";
 
@@ -78,12 +77,13 @@
       sortedData = data;
       dispatch("sort", null);
     } else {
-      const sorter =
-        sortState.direction === "ascending"
-          ? getKey(sortState.column)
-          : sorterDesc(getKey(sortState.column));
+      const { column, direction } = sortState;
+      const sign = direction === "ascending" ? 1 : -1;
 
-      sortedData = sort(data, [sorter]);
+      sortedData = [...data].sort(
+        (a, b) =>
+          sign * (a[column] < b[column] ? -1 : a[column] > b[column] ? 1 : 0),
+      );
       dispatch("sort", { ...sortState });
     }
   }

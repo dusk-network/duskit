@@ -1,47 +1,24 @@
-import { afterAll, describe, expect, it, vi } from "vitest";
-import { randomInt } from "lamb";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { shuffle } from "../..";
-
-vi.mock("lamb", async (importOriginal) => {
-  /** @type {import("lamb")} */
-  const original = await importOriginal();
-
-  return {
-    ...original,
-    randomInt: vi.fn(original.randomInt),
-  };
-});
 
 describe("shuffle", () => {
   const array = [1, 2, 3, 4, 5];
 
-  afterAll(() => {
-    vi.doUnmock("lamb");
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
-  it("should shuffle the array elements", () => {
-    vi.mocked(randomInt)
-      .mockReturnValue(2)
-      .mockReturnValueOnce(3)
-      .mockReturnValueOnce(4)
-      .mockReturnValueOnce(0);
+  it("should shuffle the array elements with the Fisher-Yates algorithm", () => {
+    const random = vi
+      .spyOn(Math, "random")
+      .mockReturnValueOnce(0.7) // i = 4, j = 3
+      .mockReturnValueOnce(0) // i = 3, j = 0
+      .mockReturnValueOnce(0.99) // i = 2, j = 2
+      .mockReturnValueOnce(0.5); // i = 1, j = 1
 
-    let shuffledArray = shuffle(array);
-
-    expect(shuffledArray).toStrictEqual([3, 1, 2, 4, 5]);
-
-    shuffledArray = shuffle(array);
-    expect(shuffledArray).toStrictEqual([1, 4, 2, 5, 3]);
-
-    shuffledArray = shuffle(array);
-    expect(shuffledArray).toStrictEqual([1, 4, 2, 5, 3]);
-
-    expect(vi.mocked(randomInt).mock.calls.length).toBe(array.length * 3 - 3);
-
-    // this way we keep the function mocked,
-    // but we restore the original implementation
-    vi.mocked(randomInt).mockReset();
+    expect(shuffle(array)).toStrictEqual([5, 2, 3, 1, 4]);
+    expect(random).toHaveBeenCalledTimes(array.length - 1);
   });
 
   it("should not mutate the original array", () => {

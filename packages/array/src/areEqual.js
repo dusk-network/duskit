@@ -1,5 +1,3 @@
-import { areSVZ } from "lamb";
-
 /** @type {import("..").areEqual} */
 function areEqual(a, b) {
   const lenA = a.length;
@@ -9,7 +7,8 @@ function areEqual(a, b) {
   }
 
   for (let i = 0; i < lenA; i++) {
-    if (!areSVZ(a[i], b[i])) {
+    // SameValueZero
+    if (!Object.is(a[i], b[i]) && a[i] !== b[i]) {
       return false;
     }
   }

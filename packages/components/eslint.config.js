@@ -15,6 +15,9 @@ export default defineConfig([
         ...globals.node,
       },
     },
+    rules: {
+      "no-unused-vars": ["error", { ignoreRestSiblings: true }],
+    },
   },
   globalIgnores(["coverage/"]),
 ]);

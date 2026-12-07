@@ -3,7 +3,6 @@
 <script>
   /** @typedef {import("./ProgressBar").ProgressBarProps} ProgressBarProps */
 
-  import { clamp } from "lamb";
   import { expoOut } from "svelte/easing";
   import { tweened } from "svelte/motion";
 
@@ -50,7 +49,7 @@
   $: if (value === undefined) {
     progress.set(0);
   } else {
-    progress.set(clamp(value, 0, 100), {
+    progress.set(Math.min(Math.max(value, 0), 100), {
       duration: motionDuration ?? DEFAULT_PROGRESS_BAR_MOTION_DURATION,
       easing: easing ?? expoOut,
     });

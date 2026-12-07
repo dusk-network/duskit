@@ -1,6 +1,5 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
-import { everyIn } from "lamb";
 
 import { ExclusiveChoice } from "../..";
 
@@ -104,12 +103,9 @@ describe("ExclusiveChoice", () => {
 
     expect(objectOptionsB.length).toBeGreaterThan(1);
     expect(labels.length).toBe(objectOptionsB.length);
-    expect(
-      everyIn(
-        labels,
-        (label, idx) => label.textContent === objectOptionsB[idx].value,
-      ),
-    ).toBe(true);
+    expect(Array.from(labels, (label) => label.textContent)).toStrictEqual(
+      objectOptionsB.map(({ value }) => value),
+    );
   });
 
   it("should accept an array of string as options", () => {

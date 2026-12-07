@@ -1,31 +1,8 @@
-import {
-  condition,
-  filterWith,
-  joinWith,
-  keys,
-  pickIf,
-  pipe,
-  uniques,
-} from "lamb";
-
-const joinWithSpace = joinWith(" ");
-
-const makeClassNameFromArray = pipe([
-  filterWith(Boolean),
-  uniques,
-  joinWithSpace,
-]);
-
-const makeClassNameFromObject = pipe([pickIf(Boolean), keys, joinWithSpace]);
-
-/**
- * @function
- * @type {import("..").makeClassName}
- */
-const makeClassName = condition(
-  Array.isArray,
-  makeClassNameFromArray,
-  makeClassNameFromObject,
-);
+/** @type {import("..").makeClassName} */
+const makeClassName = (source) =>
+  (Array.isArray(source)
+    ? [...new Set(source.filter(Boolean))]
+    : Object.keys(source).filter((key) => source[key])
+  ).join(" ");
 
 export default makeClassName;
