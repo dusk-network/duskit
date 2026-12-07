@@ -50,7 +50,7 @@
 .dusk-table__sort-button .dusk-button__text {
   font-family: var(--display-label-text-family);
   font-size: var(--display-label-text-size);
-  font-weight: bold;
+  font-weight: 500;
   letter-spacing: var(--display-label-text-letter-spacing);
 }
 
