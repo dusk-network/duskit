@@ -11,6 +11,7 @@
     computePosition,
     flip,
     inline,
+    arrow as setArrow,
     offset as setOffset,
     shift,
   } from "@floating-ui/dom";
@@ -55,6 +56,9 @@
   /** @type {HTMLDivElement} */
   let rootElement;
 
+  /** @type {HTMLSpanElement} */
+  let tipElement;
+
   export const getRootElement = () => rootElement;
 
   const DEFAULT_DELAY_HIDE = 0;
@@ -65,7 +69,20 @@
   const DEFAULT_PLACE = "top";
 
   /** @type {ValidPlacement[]} */
-  const validPlacements = ["top", "right", "bottom", "left"];
+  const validPlacements = [
+    "top",
+    "top-start",
+    "top-end",
+    "right",
+    "right-start",
+    "right-end",
+    "bottom",
+    "bottom-start",
+    "bottom-end",
+    "left",
+    "left-start",
+    "left-end",
+  ];
 
   /** @type {(value: string | undefined) => value is ValidPlacement} */
   const isValidPlacement = (value) =>
@@ -97,6 +114,13 @@
   /** @type {(value: string | undefined) => ValidPlacement} */
   const parsePlacement = (value) =>
     isValidPlacement(value) ? value : (defaultPlace ?? DEFAULT_PLACE);
+
+  /** @param {import("@floating-ui/dom").MiddlewareData["arrow"]} arrowData */
+  function updateTipPosition(arrowData) {
+    tipElement.style.left =
+      arrowData?.x === undefined ? "" : `${arrowData.x}px`;
+    tipElement.style.top = arrowData?.y === undefined ? "" : `${arrowData.y}px`;
+  }
 
   /** @param {Element} targetNode */
   function teardown(targetNode) {
@@ -241,12 +265,18 @@
       attributes: true,
     });
 
-    const { placement, x, y } = await computePosition(targetNode, rootElement, {
+    const {
+      middlewareData,
+      placement: place,
+      x,
+      y,
+    } = await computePosition(targetNode, rootElement, {
       middleware: [
         setOffset({ mainAxis: parseOffset(tooltipOffset) }),
         inline(),
         flip({ fallbackAxisSideDirection: "start" }),
         shift(),
+        setArrow({ element: tipElement, padding: 8 }),
       ],
       placement: parsePlacement(tooltipPlace),
       strategy: "fixed",
@@ -257,11 +287,9 @@
       return;
     }
 
-    // We consider only "top", "right", "bottom" and "left" for now.
-    const place = /** @type {import("@floating-ui/dom").Side} */ (
-      placement.replace(/-.+$/, "")
-    );
     const delayShow = parseDelayShow(tooltipDelayShow);
+
+    updateTipPosition(middlewareData.arrow);
 
     if (delayShow) {
       timeoutID = window.setTimeout(() => {
@@ -290,6 +318,7 @@
   });
 
   $: ({ place, text, visible, x, y } = $state);
+  $: side = place.split("-")[0];
   $: classes = makeClassName([
     "dusk-tooltip",
     `dusk-tooltip--place--${place}`,
@@ -310,10 +339,15 @@
   bind:this={rootElement}
   aria-hidden={!visible}
   class={classes}
+  data-side={side}
   {id}
   role="tooltip"
   style:left={`${x}px`}
   style:top={`${y}px`}
 >
-  {text}
+  {text}<span
+    bind:this={tipElement}
+    aria-hidden="true"
+    class="dusk-tooltip__tip"
+  ></span>
 </div>
