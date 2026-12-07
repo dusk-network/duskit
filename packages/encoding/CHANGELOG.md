@@ -1,5 +1,11 @@
 # @duskit/encoding
 
+## 0.0.4
+
+### Patch Changes
+
+- [#390](https://github.com/dusk-network/duskit/pull/390) [`d9e3a2a`](https://github.com/dusk-network/duskit/commit/d9e3a2a4d975880ad8d818bb44d7ce947a022127) Thanks [@HDauven](https://github.com/HDauven)! - Declare `@duskit/svelte-stores` in `@duskit/components` dependencies, replace undefined tokens in `CounterIcon.css`, and chunk `bytesToBase64` to avoid stack overflows on large inputs.
+
 ## 0.0.3
 
 ### Patch Changes
