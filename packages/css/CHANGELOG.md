@@ -1,5 +1,11 @@
 # @duskit/css
 
+## 2.1.0
+
+### Minor Changes
+
+- [#392](https://github.com/dusk-network/duskit/pull/392) [`7b2c97e`](https://github.com/dusk-network/duskit/commit/7b2c97e46a834f569ef1c9321e993827832450b6) Thanks [@HDauven](https://github.com/HDauven)! - Add `tokens.css` and `fonts.css` entry points, and set the small heading weight to 500, a weight Söhne ships.
+
 ## 2.0.0
 
 ### Major Changes
