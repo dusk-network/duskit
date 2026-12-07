@@ -42,7 +42,7 @@
   --interactive-action-primary-bg-hover-color: var(
     --action-primary-strong-color
   );
-  --interactive-action-primary-border-color: var(--action-primary-strong-color);
+  --interactive-action-primary-border-color: transparent;
   --interactive-action-primary-border-hover-color: transparent;
   --interactive-action-primary-text-color: var(--on-action-primary-color);
   --interactive-action-primary-text-hover-color: var(
@@ -54,27 +54,21 @@
   --interactive-action-secondary-bg-hover-color: var(
     --action-secondary-strong-color
   );
-  --interactive-action-secondary-border-color: var(
-    --action-secondary-strong-color
-  );
+  --interactive-action-secondary-border-color: transparent;
   --interactive-action-secondary-border-hover-color: transparent;
   --interactive-action-secondary-text-color: var(--on-action-secondary-color);
   --interactive-action-secondary-text-hover-color: var(
     --on-action-secondary-strong-color
   );
 
-  /* Tertiary action  */
-  --interactive-action-tertiary-bg-color: var(--action-tertiary-color);
-  --interactive-action-tertiary-bg-hover-color: var(
-    --action-tertiary-strong-color
-  );
-  --interactive-action-tertiary-border-color: var(
-    --action-tertiary-strong-color
-  );
+  /* Tertiary action: transparent at rest */
+  --interactive-action-tertiary-bg-color: transparent;
+  --interactive-action-tertiary-bg-hover-color: var(--action-tertiary-color);
+  --interactive-action-tertiary-border-color: transparent;
   --interactive-action-tertiary-border-hover-color: transparent;
   --interactive-action-tertiary-text-color: var(--on-action-tertiary-color);
   --interactive-action-tertiary-text-hover-color: var(
-    --on-action-tertiary-strong-color
+    --on-action-tertiary-color
   );
 
   /* Naked action  */
@@ -150,7 +144,7 @@
   --interactive-anchor-text-active-color: var(--text-accent-secondary-color);
   --interactive-anchor-text-color: var(--text-accent-primary-color);
   --interactive-anchor-text-hover-color: var(--text-accent-primary-color);
-  --interactive-anchor-text-visited-color: var(--text-accent-secondary-color);
+  --interactive-anchor-text-visited-color: var(--text-accent-primary-color);
 
   /* Decoration Geometry */
   --interactive-anchor-decoration-color: currentcolor;

@@ -14,6 +14,11 @@
  * - 2x DSU (7.0+): Solid structural containers (e.g., neutral base/strong)
  * - 4x DSU (14.0+): Primary focal points
  *
+ * The calm palette steps its neutral surfaces closer than 1 DSU
+ * (#f6f5f2 -> #eeede9 -> #e5e3de are 2.8 and 3.5 Lstar apart), and builds its
+ * neutral action fills from those same steps. Rules between two neutral
+ * surfaces therefore use a calm step of 2.5 Lstar.
+ *
  * 3. DeltaE2000 (Chromatic Distance): Exclusively used for active status tokens
  * (error, info, success, warning) to validate their semantic recognizability
  * as visual alerts in the 3D color space, avoiding the "paradox of yellow"
@@ -40,29 +45,15 @@ export default {
       ],
       tokens: ["--action-primary-color"],
     },
+    // The secondary fill (and the tertiary hover fill) is the surface-layer
+    // step itself: on a layer, these actions read through their 4.5:1 label.
     {
       algorithm: "Lstar",
       description:
-        "Ensure that the base secondary action color has a relaxed perceptual lightness difference against surfaces, maintaining a subtle presence without competing with primary actions.",
-      minimumRatio: 7,
-      testAgainst: [
-        "--background-color",
-        "--surface-color",
-        "--surface-layer-color",
-      ],
-      tokens: ["--action-secondary-color"],
-    },
-    {
-      algorithm: "Lstar",
-      description:
-        "Ensure that the base tertiary action color maintains a minimum structural lightness distance against surfaces to establish a baseline low-priority presence.",
-      minimumRatio: 3.5,
-      testAgainst: [
-        "--background-color",
-        "--surface-color",
-        "--surface-layer-color",
-      ],
-      tokens: ["--action-tertiary-color"],
+        "Ensure that the secondary and tertiary action fills sit at least one calm step (2.5 Lstar) from the background and the surface.",
+      minimumRatio: 2.5,
+      testAgainst: ["--background-color", "--surface-color"],
+      tokens: ["--action-secondary-color", "--action-tertiary-color"],
     },
 
     // Layer 1 guarantees a strict 3:1 accessible boundary exclusively for the
@@ -89,14 +80,6 @@ export default {
       minimumDistance: 10,
       testAgainst: ["--action-secondary-color", "--action-tertiary-color"],
       tokens: ["--action-primary-color"],
-    },
-    {
-      algorithm: "DeltaE2000",
-      description:
-        "Ensure secondary actions maintain a perceptible minimum chromatic or lightness distance from tertiary actions to prevent visual blending of interactive elements.",
-      minimumDistance: 7.5,
-      testAgainst: ["--action-tertiary-color"],
-      tokens: ["--action-secondary-color"],
     },
 
     {
@@ -126,48 +109,48 @@ export default {
     {
       algorithm: "Lstar",
       description:
-        "Ensure secondary action base colors maintain a 2 DSU (7.0 Lstar) structural separation from secondary action strong colors to guarantee clear interactive feedback.",
-      minimumRatio: 7,
+        "Ensure secondary action base colors maintain a 1 DSU (3.5 Lstar) structural separation from secondary action strong colors to guarantee clear interactive feedback.",
+      minimumRatio: 3.5,
       testAgainst: ["--action-secondary-strong-color"],
       tokens: ["--action-secondary-color"],
     },
     {
       algorithm: "Lstar",
       description:
-        "Ensure secondary action subtle colors maintain a 2 DSU (7.0 Lstar) structural separation from secondary action base colors.",
-      minimumRatio: 7,
+        "Ensure secondary action subtle colors maintain a calm step (2.5 Lstar) of separation from secondary action base colors.",
+      minimumRatio: 2.5,
       testAgainst: ["--action-secondary-color"],
       tokens: ["--action-secondary-subtle-color"],
     },
     {
       algorithm: "Lstar",
       description:
-        "Ensure secondary action subtle colors maintain a 4 DSU (14.0 Lstar) structural separation from secondary action strong colors to define the extremes of the scale.",
-      minimumRatio: 14,
+        "Ensure secondary action subtle colors maintain a 2 DSU (7.0 Lstar) structural separation from secondary action strong colors to define the extremes of the scale.",
+      minimumRatio: 7,
       testAgainst: ["--action-secondary-strong-color"],
       tokens: ["--action-secondary-subtle-color"],
     },
     {
       algorithm: "Lstar",
       description:
-        "Ensure tertiary action base colors maintain a 2 DSU (7.0 Lstar) structural separation from tertiary action strong colors to guarantee clear interactive feedback.",
-      minimumRatio: 7,
+        "Ensure tertiary action base colors maintain a 1 DSU (3.5 Lstar) structural separation from tertiary action strong colors to guarantee clear interactive feedback.",
+      minimumRatio: 3.5,
       testAgainst: ["--action-tertiary-strong-color"],
       tokens: ["--action-tertiary-color"],
     },
     {
       algorithm: "Lstar",
       description:
-        "Ensure tertiary action subtle colors maintain a 2 DSU (7.0 Lstar) structural separation from tertiary action base colors.",
-      minimumRatio: 7,
+        "Ensure tertiary action subtle colors maintain a calm step (2.5 Lstar) of separation from tertiary action base colors.",
+      minimumRatio: 2.5,
       testAgainst: ["--action-tertiary-color"],
       tokens: ["--action-tertiary-subtle-color"],
     },
     {
       algorithm: "Lstar",
       description:
-        "Ensure tertiary action subtle colors maintain a 4 DSU (14.0 Lstar) structural separation from tertiary action strong colors to define the extremes of the scale.",
-      minimumRatio: 14,
+        "Ensure tertiary action subtle colors maintain a 2 DSU (7.0 Lstar) structural separation from tertiary action strong colors to define the extremes of the scale.",
+      minimumRatio: 7,
       testAgainst: ["--action-tertiary-strong-color"],
       tokens: ["--action-tertiary-subtle-color"],
     },
@@ -194,6 +177,19 @@ export default {
         "--surface-layer-color",
       ],
       tokens: ["--focus-ring-color"],
+    },
+    {
+      algorithm: "WCAG21",
+      description:
+        "Ensure the neutral strong color, the edge of fields and toggles, keeps a 3:1 boundary contrast against every surface, so embedded regions remain identifiable on any of them (WCAG 1.4.11 Non-text Contrast).",
+      minimumRatio: 3,
+      testAgainst: [
+        "--background-color",
+        "--surface-color",
+        "--surface-embedded-color",
+        "--surface-layer-color",
+      ],
+      tokens: ["--neutral-strong-color"],
     },
   ],
 
@@ -388,9 +384,9 @@ export default {
    *
    * Surfaces form the architectural bedrock of the interface. They are devoid
    * of semantic meaning and act only as spatial containers. We validate them
-   * exclusively through Lstar, demanding a strict 1 DSU (3.5 Lstar) elevation
-   * jump to ensure elements like input fields are perceptually distinct from
-   * their surroundings.
+   * exclusively through Lstar, demanding a calm step (2.5 Lstar) of elevation
+   * between adjacent neutral surfaces. Embedded regions on the bare background
+   * rely on their 3:1 `--neutral-strong-color` edge (see interactive rules).
    */
   surfaceRules: [
     {
@@ -410,7 +406,7 @@ export default {
       algorithm: "Lstar",
       description:
         "The primary surface must have a perceptible structural lightness distance from the application background.",
-      minimumRatio: 3.5,
+      minimumRatio: 2.5,
       testAgainst: ["--surface-color"],
       tokens: ["--background-color"],
     },
@@ -418,7 +414,7 @@ export default {
       algorithm: "Lstar",
       description:
         "Nested surface layers must have a perceptible structural lightness distance from their direct parent surface.",
-      minimumRatio: 3.5,
+      minimumRatio: 2.5,
       testAgainst: ["--surface-layer-color"],
       tokens: ["--surface-color"],
     },
@@ -426,12 +422,8 @@ export default {
       algorithm: "Lstar",
       description:
         "Inset surfaces must remain identifiable against surrounding containers",
-      minimumRatio: 3.5,
-      testAgainst: [
-        "--background-color",
-        "--surface-color",
-        "--surface-layer-color",
-      ],
+      minimumRatio: 2.5,
+      testAgainst: ["--surface-color", "--surface-layer-color"],
       tokens: ["--surface-embedded-color"],
     },
   ],

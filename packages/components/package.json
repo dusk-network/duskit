@@ -52,7 +52,7 @@
     "qrcode": "1.5.4"
   },
   "peerDependencies": {
-    "@duskit/css": "^1.1.0",
+    "@duskit/css": "^2.0.0",
     "svelte": "^5.0.0"
   },
   "peerDependenciesMeta": {

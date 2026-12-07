@@ -67,7 +67,7 @@ describe("Tooltip", () => {
   it("should require the CSS release that provides neutral tooltip tokens", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
 
-    expect(manifest.peerDependencies["@duskit/css"]).toBe("^1.1.0");
+    expect(manifest.peerDependencies["@duskit/css"]).toBe("^2.0.0");
   });
 
   afterEach(() => {

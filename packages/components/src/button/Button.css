@@ -23,6 +23,7 @@
 
   display: inline-flex;
   font-family: inherit;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--_button-text-color);
   letter-spacing: inherit;
@@ -30,7 +31,8 @@
   border-color: var(--_button-border-color);
   border-style: solid;
   border-width: var(--interactive-control-border-width);
-  border-radius: var(--interactive-control-border-radius-rounded-size);
+  border-radius: var(--interactive-control-border-radius-pill-size);
+  text-transform: none;
   transition:
     background-color 0.2s ease-in-out 0s,
     border-color 0.2s ease-in-out 0s,
