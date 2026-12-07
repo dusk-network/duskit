@@ -1,5 +1,11 @@
 # @duskit/http
 
+## 0.1.1
+
+### Patch Changes
+
+- [#390](https://github.com/dusk-network/duskit/pull/390) [`d9e3a2a`](https://github.com/dusk-network/duskit/commit/d9e3a2a4d975880ad8d818bb44d7ce947a022127) Thanks [@HDauven](https://github.com/HDauven)! - Drop the lamb dependency.
+
 ## 0.1.0
 
 ### Minor Changes

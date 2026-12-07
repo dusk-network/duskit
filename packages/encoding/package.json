@@ -38,7 +38,7 @@
   },
   "type": "module",
   "types": "index.d.ts",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "devDependencies": {
     "@eslint/js": "9.39.4",
     "@vitest/coverage-istanbul": "4.1.12",
