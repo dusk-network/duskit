@@ -31,7 +31,7 @@ Install it with your favourite package manager:
 npm install @duskit/css --save
 ```
 
-This package exposes a single CSS entry point that includes the full Duskit styling stack: primitives, theme tokens, base / reset rules, component category contracts, and utilities.
+The main CSS entry point, `main.css`, includes the full Duskit styling stack: primitives, theme tokens, base / reset rules, component category contracts, and utilities. See [Tokens only](#tokens-only) for a lighter entry point.
 
 Depending on your bundler and application setup, you can import it in two ways:
 
@@ -53,6 +53,14 @@ If your application already relies on a main global CSS file processed by a buil
 @import "@duskit/css/main.css";
 
 /* Your custom application styles follow... */
+```
+
+### Tokens only
+
+If your application brings its own reset and base styles, import `@duskit/css/tokens.css` instead of `main.css`. It contains the primitives, theme tokens and Söhne font faces, without normalize, base element rules, category contracts or utilities. `@duskit/css/fonts.css` exposes the font faces alone.
+
+```css
+@import "@duskit/css/tokens.css";
 ```
 
 > **Warning:** Only use `@import` if your CSS is processed by a build tool. Using native `@import` in an unbundled static CSS file will trigger sequential network requests (waterfall effect), significantly degrading the performance of your application.

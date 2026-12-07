@@ -115,7 +115,7 @@
 
   /* Font weights for headings */
   --text-heading-large-text-weight: 500;
-  --text-heading-small-text-weight: 600;
+  --text-heading-small-text-weight: 500;
 
   /* Font families */
   --mono-font-family: "Soehne Mono", monospace;

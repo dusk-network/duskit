@@ -67,4 +67,48 @@ describe("ErrorDetails", () => {
       element?.querySelector(".dusk-error-details__error"),
     ).toHaveTextContent("some new error");
   });
+
+  describe("message sanitization", () => {
+    /** @param {unknown} message */
+    const renderMessage = (message) => {
+      const error = new Error();
+
+      // @ts-ignore untrusted errors may carry a non-string message
+      error.message = message;
+
+      const { component } = render(ErrorDetails, {
+        ...baseOptions,
+        props: { ...baseProps, error },
+      });
+
+      return component
+        .getRootElement()
+        ?.querySelector(".dusk-error-details__error")
+        ?.textContent?.trim();
+    };
+
+    it("should escape bidi overrides so they cannot reorder the message", () => {
+      expect(renderMessage("refused \u202E0001\u202C")).toBe(
+        "refused \\u202e0001\\u202c",
+      );
+    });
+
+    it("should escape C0 controls and the line separator", () => {
+      expect(renderMessage("a\u0000b\u001bc\u2028d")).toBe(
+        "a\\u0000b\\u001bc\\u2028d",
+      );
+    });
+
+    it("should keep line breaks, normal text and emoji", () => {
+      const message = "line 1\nline 2 \u{1f600} \u2764\ufe0f";
+
+      expect(renderMessage(message)).toBe(message);
+    });
+
+    it("should render a non-string or missing message defensively", () => {
+      expect(renderMessage(42)).toBe("42");
+      expect(renderMessage(undefined)).toBe("");
+      expect(renderMessage(null)).toBe("");
+    });
+  });
 });

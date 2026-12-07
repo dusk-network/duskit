@@ -7,8 +7,10 @@ export interface ErrorAlertProps extends ControlledHtmlAttributes<
   SvelteHTMLElements["div"]
 > {
   className?: string;
+  description?: string;
   error: Error;
   gap?: GapSize;
+  icon?: string;
   summary: string;
 }
 
