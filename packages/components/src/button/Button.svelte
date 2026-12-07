@@ -12,6 +12,9 @@
   /** @type {ButtonProps["className"]} */
   export let className = undefined;
 
+  /** @type {ButtonProps["confirmDelay"]} */
+  export let confirmDelay = 0;
+
   /** @type {ButtonProps["icon"]} */
   export let icon = undefined;
 
@@ -35,6 +38,16 @@
 
   export const getRootElement = () => rootElement;
 
+  const mountedAt = performance.now();
+
+  /** @param {MouseEvent} event */
+  function ignoreEarlyClick(event) {
+    if (confirmDelay && performance.now() - mountedAt < confirmDelay) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }
+
   $: classes = makeClassName([
     "dusk-button",
     `dusk-button--type--${type}`,
@@ -51,6 +64,7 @@
   {...$$restProps}
   aria-pressed={type === "toggle" ? pressed : undefined}
   class={classes}
+  on:click|capture={ignoreEarlyClick}
   on:click
   on:mousedown
   on:mouseup

@@ -218,6 +218,37 @@ describe("Button", () => {
     expect(handleEvent).toHaveBeenCalledTimes(3);
   });
 
+  it("should ignore clicks, and the submits they start, until `confirmDelay` has passed since mounting", async () => {
+    const now = vi.spyOn(performance, "now").mockReturnValue(1000);
+    const form = document.body.appendChild(document.createElement("form"));
+    const handleClick = vi.fn();
+    const handleSubmit = vi.fn((event) => event.preventDefault());
+
+    form.addEventListener("submit", handleSubmit);
+
+    const { component } = render(Button, {
+      events: { click: handleClick },
+      props: { ...baseProps, confirmDelay: 500, type: "submit" },
+      target: form,
+    });
+    const element = component.getRootElement();
+
+    now.mockReturnValue(1499);
+    await fireEvent.click(element);
+
+    expect(handleClick).not.toHaveBeenCalled();
+    expect(handleSubmit).not.toHaveBeenCalled();
+
+    now.mockReturnValue(1500);
+    await fireEvent.click(element);
+
+    expect(handleClick).toHaveBeenCalledTimes(1);
+    expect(handleSubmit).toHaveBeenCalledTimes(1);
+
+    now.mockRestore();
+    form.remove();
+  });
+
   describe("Reactivity", () => {
     it("should react to property changes", async () => {
       /** @type {import("svelte").ComponentProps<Button>} */

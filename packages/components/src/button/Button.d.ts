@@ -14,6 +14,12 @@ export interface ButtonProps extends ControlledHtmlAttributes<
   "aria-pressed" | "type"
 > {
   className?: string;
+  /**
+   * Milliseconds after mounting during which clicks (and Enter) are
+   * ignored, so a double click on a previous control can't confirm this
+   * one. `0`, the default, disables the guard.
+   */
+  confirmDelay?: number;
   icon?: IconOptions;
   pressed?: boolean;
   size?: ButtonSize;
