@@ -30,7 +30,7 @@
   width: var(--_drawer-size);
   overflow: hidden auto;
 
-  &.dusk-drawer--open {
+  &[aria-hidden="false"] {
     transform: translateX(0);
   }
 
@@ -67,7 +67,7 @@
   height: var(--_drawer-size);
   overflow: auto hidden;
 
-  &.dusk-drawer--open {
+  &[aria-hidden="false"] {
     transform: translateY(0);
   }
 

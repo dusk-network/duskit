@@ -40,11 +40,6 @@
   border-bottom: var(--display-box-border-width) solid currentcolor;
 }
 
-.dusk-table__head-cell--hidden,
-.dusk-table__cell--hidden {
-  display: none;
-}
-
 .dusk-table__head-cell-text,
 .dusk-table__cell {
   padding-block: var(--display-box-compact-padding-block);
