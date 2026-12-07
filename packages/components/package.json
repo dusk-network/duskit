@@ -47,6 +47,7 @@
     "@duskit/math": "0.0.3",
     "@duskit/string": "0.0.3",
     "@duskit/svelte-actions": "0.2.2",
+    "@duskit/svelte-stores": "0.4.0",
     "@floating-ui/dom": "1.7.6",
     "@mdi/js": "7.4.47",
     "qrcode": "1.5.4"

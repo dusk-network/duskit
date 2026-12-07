@@ -1,6 +1,6 @@
 .dusk-counter-icon {
-  --_counter-bg-color: var(--feedback-indicator-alert-bg-color);
-  --_counter-fg-color: var(--feedback-indicator-alert-text-color);
+  --_counter-bg-color: var(--feedback-surface-solid-error-bg-color);
+  --_counter-fg-color: var(--feedback-surface-solid-error-text-color);
 }
 
 .dusk-counter-icon__counter {
@@ -14,17 +14,3 @@
 .dusk-counter-icon__background {
   fill: var(--_counter-bg-color);
 }
-
-/*
-.dusk-counter-icon__counter {
-  transform-origin: center;
-}
-
-.dusk-counter-icon__foreground {
-  fill: var(--on-error-color);
-}
-
-.dusk-counter-icon__background {
-  fill: var(--error-color-variant-dark);
-}
-*/
