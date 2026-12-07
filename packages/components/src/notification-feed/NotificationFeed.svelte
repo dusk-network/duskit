@@ -5,7 +5,6 @@
 
   import { makeClassName } from "@duskit/string";
   import { mdiMessageOffOutline, mdiMessageTextFastOutline } from "@mdi/js";
-  import { skipIn } from "lamb";
   import { flip } from "svelte/animate";
   import { fade, fly } from "svelte/transition";
 
@@ -34,6 +33,9 @@
   let rootElement;
 
   export const getRootElement = () => rootElement;
+
+  /** @param {import("../__shared__/notifications").NotificationPanelItem} panel */
+  const withoutId = ({ id, ...props }) => props;
 
   $: classes = makeClassName(["dusk-notification-feed", className]);
   $: notificationStore = store ?? getNotificationContext();
@@ -101,7 +103,7 @@
         >
           <Notification
             className="dusk-notification-feed__notification"
-            {...skipIn(panel, ["id"])}
+            {...withoutId(panel)}
             {locale}
             on:dismiss={() => notificationStore.remove(panel.id)}
             on:markasread={() => notificationStore.markAsRead(panel.id)}

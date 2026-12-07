@@ -3,7 +3,6 @@
 <script>
   /** @typedef {import("./ExclusiveChoice").ExclusiveChoiceProps} ExclusiveChoiceProps */
 
-  import { isType } from "lamb";
   import { makeClassName } from "@duskit/string";
 
   import getDeterministicId from "../__shared__/getDeterministicId";
@@ -28,7 +27,7 @@
   export const getRootElement = () => rootElement;
 
   /** @type {(v: any) => v is string} */
-  const isString = isType("String");
+  const isString = (v) => typeof v === "string";
 
   const baseId = getDeterministicId("dusk-exclusive-choice");
 

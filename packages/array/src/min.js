@@ -1,9 +1,5 @@
-import { reduceWith } from "lamb";
-
-/**
- * @function
- * @type {import("..").min}
- */
-const min = reduceWith((r, c) => (r < c ? r : c));
+/** @type {import("..").min} */
+const min = (arrayLike) =>
+  Array.from(arrayLike).reduce((r, c) => (r < c ? r : c));
 
 export default min;

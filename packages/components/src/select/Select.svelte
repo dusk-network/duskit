@@ -3,8 +3,6 @@
 <script>
   /** @typedef {import("./Select").SelectProps} SelectProps */
 
-  import { ownPairs } from "lamb";
-
   import { makeClassName } from "@duskit/string";
 
   import Options from "./Options.svelte";
@@ -37,7 +35,7 @@
   {#if Array.isArray(options)}
     <Options {options} />
   {:else}
-    {#each ownPairs(options) as [label, opts] (label)}
+    {#each Object.entries(options) as [label, opts] (label)}
       <optgroup {label}>
         <Options options={opts} />
       </optgroup>

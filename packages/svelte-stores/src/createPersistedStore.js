@@ -1,11 +1,13 @@
 import { get, writable } from "svelte/store";
 import { getErrorFrom } from "@duskit/error";
-import { type } from "lamb";
 
 /**
  * @template T
  * @typedef {import("..").PersistedStoreOptions<T>} PersistedStoreOptions<T>
  */
+
+/** @param {any} value */
+const type = (value) => Object.prototype.toString.call(value).slice(8, -1);
 
 /**
  * Resolves the storage used by a persisted store without accessing browser

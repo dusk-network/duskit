@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { get, writable } from "svelte/store";
-import { partition } from "lamb";
 
 import * as duskitString from "@duskit/string";
 
@@ -55,10 +54,8 @@ describe("createNotificationStore", () => {
     },
   ];
 
-  const [baseDataPanels, baseDataToasts] = partition(
-    baseData,
-    (item) => item.mode === "panel",
-  );
+  const baseDataPanels = baseData.filter((item) => item.mode === "panel");
+  const baseDataToasts = baseData.filter((item) => item.mode !== "panel");
 
   /** @type {import("svelte/store").Writable<NotificationItem[]>} */
   let baseStore;

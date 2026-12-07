@@ -13,7 +13,6 @@
 
   import { mdiArrowDownBold, mdiArrowUpBold, mdiArrowUpDown } from "@mdi/js";
   import { createEventDispatcher } from "svelte";
-  import { getKey, sort, sorterDesc } from "lamb";
 
   import { makeClassName } from "@duskit/string";
 
@@ -78,12 +77,13 @@
       sortedData = data;
       dispatch("sort", null);
     } else {
-      const sorter =
-        sortState.direction === "ascending"
-          ? getKey(sortState.column)
-          : sorterDesc(getKey(sortState.column));
+      const { column, direction } = sortState;
+      const sign = direction === "ascending" ? 1 : -1;
 
-      sortedData = sort(data, [sorter]);
+      sortedData = [...data].sort(
+        (a, b) =>
+          sign * (a[column] < b[column] ? -1 : a[column] > b[column] ? 1 : 0),
+      );
       dispatch("sort", { ...sortState });
     }
   }
@@ -115,6 +115,7 @@
           class="dusk-table__head-cell"
           class:dusk-table__head-cell--hidden={descriptor.hidden ?? false}
           data-column={descriptor.name}
+          hidden={descriptor.hidden ?? false}
           scope="col"
         >
           {#if descriptor.sortable}
@@ -151,6 +152,7 @@
               class="dusk-table__cell"
               class:dusk-table__cell--hidden={descriptor.hidden ?? false}
               data-column={columnName}
+              hidden={descriptor.hidden ?? false}
             >
               {#if typeof descriptor.renderer === "function"}
                 {descriptor.renderer(row)}
@@ -167,6 +169,7 @@
               class="dusk-table__cell"
               class:dusk-table__cell--hidden={descriptor.hidden ?? false}
               data-column={columnName}
+              hidden={descriptor.hidden ?? false}
             >
               {#if renderer}
                 {@const value = row[columnName]}

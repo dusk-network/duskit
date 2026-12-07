@@ -61,9 +61,9 @@
   --feedback-meter-track-compact-block-size: var(--space-xxs);
   --feedback-meter-track-standard-block-size: var(--space-xs);
   --feedback-meter-filler-bg-color: var(--action-primary-color);
-  --feedback-meter-track-bg-color: var(--surface-embedded-color);
+  --feedback-meter-track-bg-color: var(--neutral-subtle-color);
   --feedback-meter-filler-text-color: var(--on-action-primary-color);
-  --feedback-meter-track-text-color: var(--on-surface-embedded-color);
+  --feedback-meter-track-text-color: var(--on-neutral-subtle-color);
 
   /* --- Soft Surfaces (e.g. badges and banners) --- */
   --feedback-surface-soft-error-bg-color: var(--status-error-subtle-color);

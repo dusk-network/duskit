@@ -18,7 +18,6 @@
     mdiNumeric9Circle,
     mdiNumeric9PlusCircle,
   } from "@mdi/js";
-  import { clampWithin, findIndex, isGTE, last } from "lamb";
   import { tweened } from "svelte/motion";
 
   import { Icon } from "../..";
@@ -73,8 +72,6 @@
   const ranges = [0, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 1];
   const outputs = bounceShape.map((n) => n * SCALE_MODIFIER);
 
-  const clampProgress = clampWithin(ranges[0], last(ranges));
-
   /** @type {(arr: number[], idx: number) => [number, number]} */
   const getStepBounds = (arr, idx) => [arr[idx - 1], arr[idx]];
 
@@ -94,11 +91,14 @@
    * @type {(x: number) => number}
    */
   function getScale(x) {
-    const clampedX = clampProgress(x);
+    const clampedX = Math.min(Math.max(x, 0), 1);
 
     // Forces the index to be at least 1, preventing out of bounds
     // errors when the clamped `x` is exactly equal to `ranges[0]`.
-    const idx = Math.max(1, findIndex(ranges, isGTE(clampedX)));
+    const idx = Math.max(
+      1,
+      ranges.findIndex((r) => r >= clampedX),
+    );
 
     const [outputStart, outputEnd] = getStepBounds(outputs, idx);
     const [rangeStart, rangeEnd] = getStepBounds(ranges, idx);

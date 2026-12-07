@@ -15,6 +15,7 @@ export { default as Button } from "./src/button/Button";
 export { default as Card } from "./src/card/Card";
 export { default as Checkbox } from "./src/checkbox/Checkbox";
 export { default as ContentSwitch } from "./src/content-switch/ContentSwitch";
+export { default as CopyButton } from "./src/copy-button/CopyButton";
 export { default as CopyField } from "./src/copy-field/CopyField";
 export { default as CounterIcon } from "./src/counter-icon/CounterIcon";
 export { default as DeterministicIdProvider } from "./src/deterministic-id-provider/DeterministicIdProvider";

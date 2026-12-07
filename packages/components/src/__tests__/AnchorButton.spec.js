@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { mdiAbTesting, mdiFolderOutline } from "@mdi/js";
-import { skipIn } from "lamb";
 
 import { getAsHTMLElement } from "@duskit/test-helpers";
 
@@ -43,7 +42,7 @@ describe("AnchorButton", () => {
     expect(container.firstElementChild).toMatchSnapshot();
   });
 
-  it("should add a disabled class and set its `tabindex` to `-1` if the related property is `true`", () => {
+  it("should expose disabled semantics and preserve its state class", () => {
     const props = {
       ...baseProps,
       disabled: true,
@@ -51,6 +50,7 @@ describe("AnchorButton", () => {
     const { component } = render(AnchorButton, { ...baseOptions, props });
     const element = component.getRootElement().getRootElement();
 
+    expect(element).toHaveAttribute("aria-disabled", "true");
     expect(element).toHaveClass("dusk-anchor-button--disabled");
     expect(element).toHaveAttribute("tabindex", "-1");
   });
@@ -113,7 +113,7 @@ describe("AnchorButton", () => {
 
   it("should be able to render a `AnchorButton` without a text", () => {
     const propsA = { ...baseProps, text: "" };
-    const propsB = skipIn(baseProps, ["text"]);
+    const { text, ...propsB } = baseProps;
     const resultA = render(AnchorButton, { ...baseOptions, props: propsA });
     const resultB = render(AnchorButton, { ...baseOptions, props: propsB });
 

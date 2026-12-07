@@ -1,26 +1,21 @@
-import {
-  compose,
-  filterWith,
-  getKey,
-  sortWith,
-  sorterDesc,
-  uniquesBy,
-} from "lamb";
 import { derived, get } from "svelte/store";
 import { randomUUID } from "@duskit/string";
 
 /** @typedef {import("./notifications").NotificationItem} NotificationItem */
 
-const getUnreadCount = compose(
-  getKey("length"),
-  filterWith(({ read }) => !read),
-);
+/**
+ * Keeps the first item for each id, newest first.
+ *
+ * @param {NotificationItem[]} items
+ * @returns {NotificationItem[]}
+ */
+function normalize(items) {
+  const ids = new Set();
 
-/** @type {(items: NotificationItem[]) => NotificationItem[]} */
-const normalize = compose(
-  sortWith([sorterDesc(getKey("date"))]),
-  uniquesBy(getKey("id")),
-);
+  return items
+    .filter(({ id }) => !ids.has(id) && ids.add(id))
+    .sort((a, b) => b.date.getTime() - a.date.getTime());
+}
 
 /**
  * @param {NotificationItem[]} current
@@ -38,7 +33,10 @@ function createNotificationStore(store, transitionStrategy) {
     $store.filter((item) => item.mode === "toast"),
   );
   const panelCount = derived(panels, ($panels) => $panels.length);
-  const unreadCount = derived(panels, ($panels) => getUnreadCount($panels));
+  const unreadCount = derived(
+    panels,
+    ($panels) => $panels.filter(({ read }) => !read).length,
+  );
 
   return {
     add(data) {

@@ -4,9 +4,9 @@
   /** @typedef {import("./CopyField").CopyFieldProps} CopyFieldProps */
 
   import { mdiContentCopy } from "@mdi/js";
-  import { getErrorFrom } from "@duskit/error";
   import { makeClassName } from "@duskit/string";
 
+  import notifyCopyError from "../__shared__/notifyCopyError";
   import { Button, Textbox, notifier } from "../..";
 
   import "./CopyField.css";
@@ -47,25 +47,7 @@
           type: "success",
         });
       })
-      .catch((reason) => {
-        const error = getErrorFrom(reason);
-        const texts =
-          error.name === "NotAllowedError"
-            ? {
-                text: "Clipboard access denied",
-                title: "Not allowed",
-              }
-            : {
-                text: error.message,
-                title: "Error",
-              };
-
-        notifier.toast({
-          dismissable: false,
-          ...texts,
-          type: "error",
-        });
-      });
+      .catch(notifyCopyError);
   }
 
   $: classes = makeClassName([

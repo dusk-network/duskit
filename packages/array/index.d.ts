@@ -1,4 +1,4 @@
-import type { Ord } from "lamb";
+type Ord = bigint | boolean | Date | number | string;
 
 /**
  * Checks if the two given "array-like" objects contain

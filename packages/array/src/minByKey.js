@@ -1,10 +1,5 @@
-import { compose, getKey, reduceWith } from "lamb";
-
 /** @type {import("..").minByKey} */
-const minByKey = (key) =>
-  compose(
-    getKey(key),
-    reduceWith((r, c) => (r[key] < c[key] ? r : c)),
-  );
+const minByKey = (key) => (arrayLike) =>
+  Array.from(arrayLike).reduce((r, c) => (r[key] < c[key] ? r : c))[key];
 
 export default minByKey;

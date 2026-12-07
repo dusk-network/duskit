@@ -17,6 +17,7 @@ export { default as Button } from "./src/button/Button.svelte";
 export { default as Card } from "./src/card/Card.svelte";
 export { default as Checkbox } from "./src/checkbox/Checkbox.svelte";
 export { default as ContentSwitch } from "./src/content-switch/ContentSwitch.svelte";
+export { default as CopyButton } from "./src/copy-button/CopyButton.svelte";
 export { default as CopyField } from "./src/copy-field/CopyField.svelte";
 export { default as CounterIcon } from "./src/counter-icon/CounterIcon.svelte";
 export { default as DeterministicIdProvider } from "./src/deterministic-id-provider/DeterministicIdProvider.svelte";

@@ -8,7 +8,11 @@ import {
   vi,
 } from "vitest";
 import { readFileSync } from "node:fs";
-import { computePosition, offset as setOffset } from "@floating-ui/dom";
+import {
+  arrow as setArrow,
+  computePosition,
+  offset as setOffset,
+} from "@floating-ui/dom";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
 import { IntersectionObserverMock } from "@duskit/test-helpers";
@@ -67,7 +71,7 @@ describe("Tooltip", () => {
   it("should require the CSS release that provides neutral tooltip tokens", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
 
-    expect(manifest.peerDependencies["@duskit/css"]).toBe("^1.1.0");
+    expect(manifest.peerDependencies["@duskit/css"]).toBe("^2.0.0");
   });
 
   afterEach(() => {
@@ -403,7 +407,7 @@ describe("Tooltip", () => {
       it("should use attributes defined on the target element, if they are present, rather than the defaults", async () => {
         target.setAttribute("data-tooltip-delay-show", "700");
         target.setAttribute("data-tooltip-offset", "0");
-        target.setAttribute("data-tooltip-place", "top");
+        target.setAttribute("data-tooltip-place", "top-start");
 
         const { getByRole } = render(Tooltip, baseOptions);
         const tooltip = getByRole("tooltip", { hidden: true });
@@ -415,7 +419,7 @@ describe("Tooltip", () => {
         expect(computePosition).toHaveBeenCalledWith(
           target,
           tooltip,
-          expect.objectContaining({ placement: "top" }),
+          expect.objectContaining({ placement: "top-start" }),
         );
         expect(setOffset).toHaveBeenCalledTimes(1);
         expect(setOffset).toHaveBeenCalledWith({ mainAxis: 0 });
@@ -459,6 +463,75 @@ describe("Tooltip", () => {
           );
         },
       );
+
+      it("should position the tip for an aligned placement using Floating UI arrow data", async () => {
+        vi.mocked(computePosition).mockResolvedValueOnce({
+          ...defaultComputedPosition,
+          middlewareData: { arrow: { centerOffset: 0, x: 23, y: undefined } },
+          placement: "bottom-end",
+        });
+        target.dataset.tooltipDelayShow = "0";
+        target.dataset.tooltipPlace = "bottom-end";
+
+        const { getByRole } = render(Tooltip, baseOptions);
+        const tooltip = getByRole("tooltip", { hidden: true });
+        const tip = /** @type {HTMLElement} */ (
+          tooltip.querySelector(".dusk-tooltip__tip")
+        );
+
+        await fireEvent.mouseEnter(target);
+        await tick();
+
+        expect(computePosition).toHaveBeenCalledWith(
+          target,
+          tooltip,
+          expect.objectContaining({ placement: "bottom-end" }),
+        );
+        expect(setArrow).toHaveBeenCalledWith({ element: tip, padding: 8 });
+        expect(tooltip).toHaveClass("dusk-tooltip--place--bottom-end");
+        expect(tooltip).toHaveAttribute("data-side", "bottom");
+        expect(tip.style.left).toBe("23px");
+        expect(tip.style.top).toBe("");
+      });
+
+      it("should leave the tip's cross axis to Floating UI", () => {
+        const styleElement = document.createElement("style");
+
+        styleElement.textContent = readFileSync(
+          "src/tooltip/Tooltip.css",
+          "utf8",
+        );
+        document.head.append(styleElement);
+
+        const rules = /** @type {CSSStyleRule[]} */ (
+          Array.from(styleElement.sheet?.cssRules ?? [])
+        );
+        const sides = {
+          bottom: ["left", "right"],
+          left: ["top", "bottom"],
+          right: ["top", "bottom"],
+          top: ["left", "right"],
+        };
+
+        for (const [side, crossAxis] of Object.entries(sides)) {
+          const { style } = /** @type {CSSStyleRule} */ (
+            rules.find(
+              (rule) =>
+                rule.selectorText ===
+                `.dusk-tooltip[data-side="${side}"] .dusk-tooltip__tip`,
+            )
+          );
+
+          expect(style.getPropertyValue(side)).toBe("100%");
+
+          for (const property of crossAxis) {
+            expect(style.getPropertyValue(property)).toBe("");
+            expect(style.getPropertyValue(`margin-${property}`)).toBe("");
+          }
+        }
+
+        styleElement.remove();
+      });
 
       it("should use the tooltip's component defaults if it receives invalid dataset attributes", async () => {
         const invalidTarget = createEventTarget({

@@ -22,7 +22,7 @@
     "skipLibCheck": false,
     "strict": true,
     "target": "ESNext",
-    "types": ["lamb-types"]
+    "types": []
   },
   "exclude": ["coverage", "node_modules"]
 }

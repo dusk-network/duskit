@@ -1,6 +1,5 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
-import { always, mapValues } from "lamb";
 
 import { getAsHTMLElement } from "@duskit/test-helpers";
 
@@ -139,7 +138,9 @@ describe("QrCode", () => {
     // Switch from all props set to all `undefined`s
     await rerender(baseProps);
     await vi.runAllTimersAsync();
-    await rerender(mapValues(baseProps, always(undefined)));
+    await rerender(
+      Object.fromEntries(Object.keys(baseProps).map((key) => [key, undefined])),
+    );
     await vi.runAllTimersAsync();
 
     const updatedImg = element.querySelector(".dusk-qr-code__image");

@@ -1,5 +1,4 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
-import { allOf, hasKeyValue, isInstanceOf, skipIn } from "lamb";
 
 import { HttpTransport } from "../..";
 
@@ -317,9 +316,7 @@ describe("HttpTransport", () => {
       });
 
       await expect(transport.get("some-endpoint")).rejects.toThrow(
-        expect.toSatisfy(
-          allOf([isInstanceOf(Error), hasKeyValue("message", requestError)]),
-        ),
+        new Error(requestError),
       );
     });
 
@@ -361,7 +358,10 @@ describe("HttpTransport", () => {
       "x-request-id": "abc-987",
     };
     const arrayHeaders = Object.entries(objectHeaders);
-    const headers = new Headers(skipIn(objectHeaders, ["accept"]));
+    const headers = new Headers({
+      "x-api-key": "67890",
+      "x-request-id": "abc-987",
+    });
     const headerCases = [
       {
         type: "plain object",
