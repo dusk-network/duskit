@@ -5,7 +5,7 @@ import { getAsHTMLElement } from "@duskit/test-helpers";
 
 import { Agreement } from "../..";
 
-vi.mock("../__shared__/getDeterministicId", () => ({
+vi.mock("../__shared__/getUniqueId", () => ({
   default: vi.fn().mockReturnValue("dusk-checkbox-some-generated-id"),
 }));
 
@@ -22,7 +22,7 @@ describe("Agreement", () => {
   afterEach(cleanup);
 
   afterAll(() => {
-    vi.doUnmock("../__shared__/getDeterministicId");
+    vi.doUnmock("../__shared__/getUniqueId");
   });
 
   it("should render the `Agreement` component", () => {

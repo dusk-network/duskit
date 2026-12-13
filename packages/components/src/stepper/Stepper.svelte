@@ -5,7 +5,7 @@
 
   import { makeClassName } from "@duskit/string";
 
-  import getDeterministicId from "../__shared__/getDeterministicId";
+  import getUniqueId from "../__shared__/getUniqueId";
   import { Icon } from "../..";
 
   import "./Stepper.css";
@@ -47,7 +47,7 @@
 
   export const getRootElement = () => (stepsAmount >= 2 ? rootElement : null);
 
-  const baseId = getDeterministicId("dusk-stepper");
+  const baseId = getUniqueId("dusk-stepper");
 
   $: classes = makeClassName(["dusk-stepper", className]);
   $: stepsAmount = Array.isArray(steps) ? steps.length : steps;

@@ -12,7 +12,7 @@
 
   import { makeClassName } from "@duskit/string";
 
-  import getDeterministicId from "../__shared__/getDeterministicId";
+  import getUniqueId from "../__shared__/getUniqueId";
 
   import { Icon } from "../..";
 
@@ -35,7 +35,7 @@
 
   export const getRootElement = () => rootElement;
 
-  const titleId = getDeterministicId("dusk-banner-title");
+  const titleId = getUniqueId("dusk-banner-title");
 
   function getBannerIconPath() {
     switch (variant) {

@@ -5,7 +5,7 @@
 
   import { makeClassName } from "@duskit/string";
 
-  import getDeterministicId from "../__shared__/getDeterministicId";
+  import getUniqueId from "../__shared__/getUniqueId";
 
   import "./Checkbox.css";
 
@@ -19,7 +19,7 @@
   export let disabled = false;
 
   /** @type {CheckboxProps["id"]} */
-  export let id = getDeterministicId("dusk-checkbox");
+  export let id = getUniqueId("dusk-checkbox");
 
   /** @type {CheckboxProps["name"]} */
   export let name;

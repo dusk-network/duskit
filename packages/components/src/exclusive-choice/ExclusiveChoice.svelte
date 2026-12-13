@@ -5,7 +5,7 @@
 
   import { makeClassName } from "@duskit/string";
 
-  import getDeterministicId from "../__shared__/getDeterministicId";
+  import getUniqueId from "../__shared__/getUniqueId";
 
   import "./ExclusiveChoice.css";
 
@@ -29,7 +29,7 @@
   /** @type {(v: any) => v is string} */
   const isString = (v) => typeof v === "string";
 
-  const baseId = getDeterministicId("dusk-exclusive-choice");
+  const baseId = getUniqueId("dusk-exclusive-choice");
 
   $: classes = makeClassName(["dusk-exclusive-choice", className]);
 </script>
