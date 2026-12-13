@@ -43,11 +43,8 @@
   "type": "module",
   "version": "2.1.0",
   "devDependencies": {
-    "@eslint/js": "9.39.4",
     "colorjs.io": "0.6.1",
     "eslint": "9.39.4",
-    "eslint-config-prettier": "10.1.8",
-    "globals": "17.7.0",
     "postcss": "8.5.25",
     "prettier": "3.8.4",
     "stylelint": "16.26.1",

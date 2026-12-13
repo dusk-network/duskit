@@ -1,19 +1,12 @@
-import { defineConfig } from "vitest/config";
+import createVitestConfig from "../../config/vitest.js";
 
-export default defineConfig({
+export default createVitestConfig({
   test: {
-    coverage: {
-      include: ["src/**/*.{js,ts}"],
-      provider: "istanbul",
-      thresholds: { 100: true },
-    },
-    environment: "node",
     forceRerunTriggers: [
       "**/*.css",
       "**/package.json/**",
       "**/vite.config.*/**",
       "**/vitest.config.*/**",
     ],
-    include: ["src/**/*.{test,spec}.{js,ts}"],
   },
 });

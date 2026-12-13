@@ -1,7 +1,8 @@
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import { defineConfig } from "vitest/config";
 
-export default defineConfig({
+import createVitestConfig from "../../config/vitest.js";
+
+export default createVitestConfig({
   plugins: [svelte()],
   resolve: {
     // Vitest runs in Node, but these are DOM tests (jsdom). Prefer browser export
@@ -15,7 +16,6 @@ export default defineConfig({
     },
     environment: "jsdom",
     globalSetup: ["./vite-global-setup.js"],
-    include: ["src/**/*.{test,spec}.{js,ts}"],
     setupFiles: ["./vite-setup.js"],
   },
 });

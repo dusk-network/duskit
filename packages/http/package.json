@@ -40,11 +40,8 @@
   "types": "index.d.ts",
   "version": "0.1.1",
   "devDependencies": {
-    "@eslint/js": "9.39.4",
     "@vitest/coverage-istanbul": "4.1.12",
     "eslint": "9.39.4",
-    "eslint-config-prettier": "10.1.8",
-    "globals": "17.7.0",
     "prettier": "3.8.4",
     "typescript": "5.9.3",
     "vitest": "4.1.12"

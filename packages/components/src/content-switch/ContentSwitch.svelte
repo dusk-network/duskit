@@ -4,10 +4,15 @@
   /** @typedef {import("./ContentSwitch").ContentSwitchProps} ContentSwitchProps */
 
   import { createEventDispatcher } from "svelte";
-  import { Icon } from "@duskit/components";
   import { makeClassName } from "@duskit/string";
 
-  import getTabNavigationIndex from "../__shared__/getTabNavigationIndex";
+  import { Icon } from "../..";
+  import {
+    getTabStop,
+    handleTabListKeyDown,
+    hasTab,
+    isLeavingTabList,
+  } from "../__shared__/tabList";
 
   import "./ContentSwitch.css";
 
@@ -42,19 +47,10 @@
 
   /** @type {import("svelte/elements").FocusEventHandler<HTMLUListElement>} */
   function handleTabsFocusout(event) {
-    if (
-      event.relatedTarget instanceof Node &&
-      event.currentTarget.contains(event.relatedTarget)
-    ) {
-      return;
+    if (isLeavingTabList(event)) {
+      expandedTab = internalSelectedTab;
+      focusableTab = getTabStop(items, selectedTab);
     }
-
-    const fallbackTabId = items[0]?.id;
-
-    expandedTab = internalSelectedTab;
-    focusableTab = items.some((item) => item.id === selectedTab)
-      ? selectedTab
-      : fallbackTabId;
   }
 
   /** @type {import("svelte/elements").EventHandler<Event, HTMLLIElement>} */
@@ -79,35 +75,9 @@
 
   /** @type {import("svelte/elements").KeyboardEventHandler<HTMLLIElement>} */
   function handleTabKeyDown(event) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-
-      handleTabClick(event);
-
-      return;
-    }
-
-    const currentIndex = items.findIndex(
-      (item) => item.id === event.currentTarget.dataset.tabid,
-    );
-    const newIndex = getTabNavigationIndex(
-      event.key,
-      currentIndex,
-      items.length,
-    );
-
-    if (newIndex === undefined) {
-      return;
-    }
-
-    event.preventDefault();
-
-    if (newIndex !== currentIndex) {
-      focusableTab = items[newIndex].id;
-      /** @type {HTMLLIElement | undefined} */ (
-        rootElement.children[newIndex]
-      )?.focus();
-    }
+    handleTabListKeyDown(event, items, handleTabClick, (id) => {
+      focusableTab = id;
+    });
   }
 
   /** @type {import("svelte/elements").EventHandler<Event, HTMLLIElement>} */
@@ -121,24 +91,21 @@
   }
 
   $: {
-    const isValidSelectedTab =
-      selectedTab && items.some((item) => item.id === selectedTab);
-    const hasFocusWithin =
-      rootElement?.contains(document.activeElement) ?? false;
-    const fallbackTabId = items[0]?.id;
+    const isNewSelection = selectedTab !== internalSelectedTab;
+    const hasFocusWithin = rootElement?.contains(document.activeElement);
 
-    // React to external `selectedTab` changes
-    if (selectedTab !== internalSelectedTab) {
-      internalSelectedTab = selectedTab;
+    internalSelectedTab = selectedTab;
 
-      if (!hasFocusWithin || !items.some((item) => item.id === focusableTab)) {
-        focusableTab = isValidSelectedTab ? selectedTab : fallbackTabId;
-      }
-
+    if (isNewSelection || !hasTab(items, focusableTab)) {
       expandedTab = selectedTab;
-    } else if (!items.some((item) => item.id === focusableTab)) {
-      focusableTab = fallbackTabId;
-      expandedTab = selectedTab;
+    }
+
+    // a focused tab stays focusable until it's removed
+    if (!hasTab(items, focusableTab) || (isNewSelection && !hasFocusWithin)) {
+      focusableTab = getTabStop(
+        items,
+        (isNewSelection && selectedTab) || undefined,
+      );
     }
   }
   $: classes = makeClassName(["dusk-content-switch", className]);

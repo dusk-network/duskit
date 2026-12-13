@@ -1,18 +1,3 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import js from "@eslint/js";
-import prettierConfig from "eslint-config-prettier/flat";
-import globals from "globals";
+import createEslintConfig from "../../config/eslint.js";
 
-export default defineConfig([
-  js.configs.recommended,
-  prettierConfig,
-  {
-    languageOptions: {
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-      },
-    },
-  },
-  globalIgnores(["coverage/"]),
-]);
+export default createEslintConfig();
