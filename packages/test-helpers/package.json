@@ -44,15 +44,12 @@
     "svelte": "^5.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.4",
     "@sveltejs/vite-plugin-svelte": "7.1.2",
     "@testing-library/svelte": "5.3.1",
     "@tsconfig/svelte": "5.0.8",
     "@vitest/coverage-istanbul": "4.1.12",
     "eslint": "9.39.4",
-    "eslint-config-prettier": "10.1.8",
     "eslint-plugin-svelte": "3.19.0",
-    "globals": "17.7.0",
     "prettier": "3.8.4",
     "svelte": "5.56.4",
     "svelte-check": "4.7.1",

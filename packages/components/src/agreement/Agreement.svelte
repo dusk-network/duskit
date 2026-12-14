@@ -5,7 +5,7 @@
 
   import { makeClassName } from "@duskit/string";
 
-  import getDeterministicId from "../__shared__/getDeterministicId";
+  import getUniqueId from "../__shared__/getUniqueId";
 
   import { Checkbox } from "../..";
 
@@ -18,7 +18,7 @@
   export let className = undefined;
 
   /** @type {AgreementProps["controlId"]} */
-  export let controlId = getDeterministicId("dusk-checkbox");
+  export let controlId = getUniqueId("dusk-checkbox");
 
   /** @type {AgreementProps["disabled"]} */
   export let disabled = false;

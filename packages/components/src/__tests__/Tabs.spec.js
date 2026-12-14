@@ -332,8 +332,9 @@ describe("Tabs", () => {
     const lastTab = tabs[tabs.length - 1];
 
     tabs[1].focus();
-    await fireEvent.keyDown(tabs[1], { key: "ArrowRight" });
 
+    // `false` means prevented: the page must not scroll
+    expect(await fireEvent.keyDown(tabs[1], { key: "ArrowRight" })).toBe(false);
     expect(document.activeElement).toBe(tabs[2]);
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
     expect(tabs[1]).toHaveClass("dusk-tab-item--selected");

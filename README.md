@@ -1,7 +1,6 @@
 # Duskit
 
 [![Duskit CI](https://github.com/dusk-network/duskit/actions/workflows/ci.yml/badge.svg)](https://github.com/dusk-network/duskit/actions/workflows/ci.yml)
-[![NPM version](https://img.shields.io/npm/v/@duskit/array.svg?label=%40duskit%2Farray)](https://www.npmjs.com/package/@duskit/array)
 [![NPM version](https://img.shields.io/npm/v/@duskit/components.svg?label=%40duskit%2Fcomponents)](https://www.npmjs.com/package/@duskit/components)
 [![NPM version](https://img.shields.io/npm/v/@duskit/css.svg?label=%40duskit%2Fcss)](https://www.npmjs.com/package/@duskit/css)
 [![NPM version](https://img.shields.io/npm/v/@duskit/date.svg?label=%40duskit%2Fdate)](https://www.npmjs.com/package/@duskit/date)
@@ -57,7 +56,6 @@ Alternatively you can move to a package root and install the dependency from the
 
 ## Packages
 
-- [@duskit/array](packages/array/README.md)
 - [@duskit/components](packages/components/README.md)
 - [@duskit/css](packages/css/README.md)
 - [@duskit/date](packages/date/README.md)

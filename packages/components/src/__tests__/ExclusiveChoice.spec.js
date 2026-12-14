@@ -5,7 +5,7 @@ import { ExclusiveChoice } from "../..";
 
 /** @typedef {import("../dusk.components").OptionItem} OptionItem */
 
-vi.mock("../__shared__/getDeterministicId", () => ({
+vi.mock("../__shared__/getUniqueId", () => ({
   default: vi.fn().mockReturnValue("dusk-exclusive-choice-some-generated-id"),
 }));
 
@@ -40,7 +40,7 @@ describe("ExclusiveChoice", () => {
   afterEach(cleanup);
 
   afterAll(() => {
-    vi.doUnmock("../__shared__/getDeterministicId");
+    vi.doUnmock("../__shared__/getUniqueId");
   });
 
   it("should render the `ExclusiveChoice` component and assign a name to the radio inputs if it's not provided", () => {

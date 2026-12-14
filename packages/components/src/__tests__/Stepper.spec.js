@@ -4,7 +4,7 @@ import { mdiCheckDecagramOutline } from "@mdi/js";
 
 import { Stepper } from "../..";
 
-vi.mock("../__shared__/getDeterministicId", () => ({
+vi.mock("../__shared__/getUniqueId", () => ({
   default: vi.fn().mockReturnValue("dusk-stepper-some-generated-id"),
 }));
 
@@ -27,7 +27,7 @@ describe("Stepper", () => {
   afterEach(cleanup);
 
   afterAll(() => {
-    vi.doUnmock("../__shared__/getDeterministicId");
+    vi.doUnmock("../__shared__/getUniqueId");
   });
 
   it("should render the `Stepper` component accepting an array of `StepperStep` objects as steps", async () => {

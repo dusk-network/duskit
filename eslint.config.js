@@ -1,15 +1,6 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import js from "@eslint/js";
-import prettierConfig from "eslint-config-prettier/flat";
-import globals from "globals";
+import createEslintConfig from "./config/eslint.js";
 
-export default defineConfig([
-  js.configs.recommended,
-  prettierConfig,
-  {
-    languageOptions: {
-      globals: globals.node,
-    },
-  },
-  globalIgnores(["apps/", "packages/"]),
-]);
+export default createEslintConfig({
+  environments: ["node"],
+  ignores: ["apps/", "packages/"],
+});

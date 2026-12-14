@@ -1,14 +1,5 @@
-import { defineConfig } from "vitest/config";
+import createVitestConfig from "../../config/vitest.js";
 
-export default defineConfig({
-  test: {
-    coverage: {
-      include: ["src/**/*.{js,ts}"],
-      provider: "istanbul",
-      thresholds: { 100: true },
-    },
-    environment: "node",
-    include: ["src/**/*.{test,spec}.{js,ts}"],
-    setupFiles: ["./vite-setup.js"],
-  },
+export default createVitestConfig({
+  test: { setupFiles: ["./vite-setup.js"] },
 });

@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
 import { Checkbox } from "../..";
 
-vi.mock("../__shared__/getDeterministicId", () => ({
+vi.mock("../__shared__/getUniqueId", () => ({
   default: vi.fn().mockReturnValue("dusk-checkbox-some-generated-id"),
 }));
 
@@ -16,7 +16,7 @@ describe("Checkbox", () => {
   afterEach(cleanup);
 
   afterAll(() => {
-    vi.doUnmock("../__shared__/getDeterministicId");
+    vi.doUnmock("../__shared__/getUniqueId");
   });
 
   it("renders the Checkbox component", () => {

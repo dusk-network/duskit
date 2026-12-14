@@ -20,7 +20,6 @@ export { default as ContentSwitch } from "./src/content-switch/ContentSwitch.sve
 export { default as CopyButton } from "./src/copy-button/CopyButton.svelte";
 export { default as CopyField } from "./src/copy-field/CopyField.svelte";
 export { default as CounterIcon } from "./src/counter-icon/CounterIcon.svelte";
-export { default as DeterministicIdProvider } from "./src/deterministic-id-provider/DeterministicIdProvider.svelte";
 export { default as Drawer } from "./src/drawer/Drawer.svelte";
 export { default as ErrorAlert } from "./src/error-alert/ErrorAlert.svelte";
 export { default as ErrorDetails } from "./src/error-details/ErrorDetails.svelte";
@@ -36,7 +35,6 @@ export { default as ProgressBar } from "./src/progress-bar/ProgressBar.svelte";
 export { default as QrCode } from "./src/qr-code/QrCode.svelte";
 export { default as RelativeTime } from "./src/relative-time/RelativeTime.svelte";
 export { default as Rerender } from "./src/rerender/Rerender.svelte";
-export { default as ResizeAware } from "./src/resize-aware/ResizeAware.svelte";
 export { default as Select } from "./src/select/Select.svelte";
 export { default as Stepper } from "./src/stepper/Stepper.svelte";
 export { default as Suspense } from "./src/suspense/Suspense.svelte";

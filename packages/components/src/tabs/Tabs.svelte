@@ -12,7 +12,12 @@
   import observeResize from "../__shared__/observeResize";
 
   import { Button, Icon } from "../..";
-  import getTabNavigationIndex from "../__shared__/getTabNavigationIndex";
+  import {
+    getTabStop,
+    handleTabListKeyDown,
+    hasTab,
+    isLeavingTabList,
+  } from "../__shared__/tabList";
 
   import "./Tabs.css";
 
@@ -130,49 +135,16 @@
 
   /** @type {import("svelte/elements").FocusEventHandler<HTMLUListElement>} */
   function handleTabsFocusout(event) {
-    if (
-      event.relatedTarget instanceof Node &&
-      event.currentTarget.contains(event.relatedTarget)
-    ) {
-      return;
+    if (isLeavingTabList(event)) {
+      focusableTab = getTabStop(items, selectedTab);
     }
-
-    focusableTab = items.some((item) => item.id === selectedTab)
-      ? selectedTab
-      : items[0]?.id;
   }
 
   /** @type {import("svelte/elements").KeyboardEventHandler<HTMLLIElement>} */
   function handleTabKeyDown(event) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-
-      handleTabClick(event);
-
-      return;
-    }
-
-    const currentIndex = items.findIndex(
-      (item) => item.id === event.currentTarget.dataset.tabid,
-    );
-    const newIndex = getTabNavigationIndex(
-      event.key,
-      currentIndex,
-      items.length,
-    );
-
-    if (newIndex === undefined) {
-      return;
-    }
-
-    event.preventDefault();
-
-    if (newIndex !== currentIndex) {
-      focusableTab = items[newIndex].id;
-      /** @type {HTMLLIElement | undefined} */ (
-        tabsList.children[newIndex]
-      )?.focus();
-    }
+    handleTabListKeyDown(event, items, handleTabClick, (id) => {
+      focusableTab = id;
+    });
   }
 
   /** @param {number} amount */
@@ -221,19 +193,17 @@
 
   $: ({ canScroll, canScrollLeft, canScrollRight } = $scrollStatus);
   $: {
-    const isValidSelectedTab =
-      selectedTab && items.some((item) => item.id === selectedTab);
-    const hasFocusWithin = tabsList?.contains(document.activeElement) ?? false;
-    const fallbackTabId = items[0]?.id;
+    const isNewSelection = selectedTab !== internalSelectedTab;
+    const hasFocusWithin = tabsList?.contains(document.activeElement);
 
-    if (selectedTab !== internalSelectedTab) {
-      internalSelectedTab = selectedTab;
+    internalSelectedTab = selectedTab;
 
-      if (!hasFocusWithin || !items.some((item) => item.id === focusableTab)) {
-        focusableTab = isValidSelectedTab ? selectedTab : fallbackTabId;
-      }
-    } else if (!items.some((item) => item.id === focusableTab)) {
-      focusableTab = fallbackTabId;
+    // a focused tab stays focusable until it's removed
+    if (!hasTab(items, focusableTab) || (isNewSelection && !hasFocusWithin)) {
+      focusableTab = getTabStop(
+        items,
+        (isNewSelection && selectedTab) || undefined,
+      );
     }
   }
   $: classes = makeClassName(["dusk-tabs", className]);

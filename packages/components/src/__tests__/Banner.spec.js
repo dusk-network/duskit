@@ -8,7 +8,7 @@ import {
 
 import { Banner } from "../..";
 
-vi.mock("../__shared__/getDeterministicId", () => ({
+vi.mock("../__shared__/getUniqueId", () => ({
   default: vi.fn().mockReturnValue("dusk-banner-title-mocked-id"),
 }));
 
@@ -32,7 +32,7 @@ describe("Banner", () => {
   afterEach(cleanup);
 
   afterAll(() => {
-    vi.doUnmock("../__shared__/getDeterministicId");
+    vi.doUnmock("../__shared__/getUniqueId");
   });
 
   it("should render the `Banner` component", () => {
