@@ -227,6 +227,19 @@ export function itBehavesAsTabList(
     const afterShift =
       container.querySelectorAll<HTMLLIElement>('[role="tab"]');
     expect(afterShift[0]).toHaveAttribute("tabindex", "0");
+
+    // Pre-selected tab gets tabindex="0" when an empty reactive list is populated.
+    const preselected = createReactiveItems([]);
+    const second = render(component, {
+      props: { items: preselected, selectedTab: "b" },
+    });
+    flushSync(() => {
+      preselected.push({ id: "a", label: "A" }, { id: "b", label: "B" });
+    });
+    const preTabs =
+      second.container.querySelectorAll<HTMLLIElement>('[role="tab"]');
+    expect(preTabs[0]).toHaveAttribute("tabindex", "-1");
+    expect(preTabs[1]).toHaveAttribute("tabindex", "0");
   });
 
   it("should navigate tab IDs containing selector-significant characters", async () => {

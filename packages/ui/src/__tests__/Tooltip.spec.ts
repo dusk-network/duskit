@@ -198,6 +198,24 @@ describe("Tooltip", () => {
     expect(target).not.toHaveAttribute("aria-describedby");
   });
 
+  it("should clear its own aria-describedby on unmount during delayHide without touching unrelated descriptions", async () => {
+    // Unmount during delayHide must clear the tooltip's aria-describedby.
+    const first = mountTooltip({ defaultDelayHide: 200, defaultDelayShow: 0 });
+    await fireEvent.mouseEnter(target);
+    await vi.advanceTimersToNextTimerAsync();
+    expect(target).toHaveAttribute("aria-describedby", baseProps.id);
+    await fireEvent.mouseLeave(target);
+    first.unmount();
+    expect(target).not.toHaveAttribute("aria-describedby");
+
+    // Unmount during delayShow must preserve an unrelated pre-existing aria-describedby.
+    target.setAttribute("aria-describedby", "external-desc");
+    const second = mountTooltip({ defaultDelayShow: 200 });
+    await fireEvent.mouseEnter(target);
+    second.unmount();
+    expect(target).toHaveAttribute("aria-describedby", "external-desc");
+  });
+
   it("should leave the tip's cross axis to Floating UI", () => {
     const styleElement = addToBody(document.createElement("style"));
 

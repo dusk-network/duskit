@@ -78,6 +78,7 @@
    * See `handleTooltipShow` function.
    */
   let activeTargetNode: ValidTarget | null = null;
+  let describedTarget: Element | null = null;
   let destroyed = false;
   let timeoutID = 0;
   let intersectionObserver: IntersectionObserver | null = null;
@@ -90,8 +91,17 @@
     y: 0,
   });
 
+  function clearDescribedBy(targetNode: Element | null) {
+    if (targetNode?.getAttribute("aria-describedby") === id) {
+      targetNode.removeAttribute("aria-describedby");
+    }
+    if (describedTarget === targetNode) {
+      describedTarget = null;
+    }
+  }
+
   function hide(targetNode: Element) {
-    targetNode.removeAttribute("aria-describedby");
+    clearDescribedBy(targetNode);
     tooltip = { ...tooltip, text: "", visible: false };
   }
 
@@ -209,6 +219,7 @@
         .querySelector(`[aria-describedby="${id}"]`)
         ?.removeAttribute("aria-describedby");
       targetNode.setAttribute("aria-describedby", id);
+      describedTarget = targetNode;
       tooltip = { ...tooltip, place, visible: true, x, y };
     };
     const delayShow = parseNumber(
@@ -282,10 +293,8 @@
         clearTimeout(timeoutID);
         timeoutID = 0;
       }
-      if (activeTargetNode) {
-        activeTargetNode.removeAttribute("aria-describedby");
-        activeTargetNode = null;
-      }
+      clearDescribedBy(describedTarget);
+      activeTargetNode = null;
       intersectionObserver?.disconnect();
       mutationObserver?.disconnect();
     };

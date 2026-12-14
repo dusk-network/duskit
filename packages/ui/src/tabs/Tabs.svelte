@@ -178,10 +178,7 @@
 
       // a focused tab stays focusable until it's removed
       if (!tabExists || (isNewSelection && !hasFocusWithin)) {
-        activeTabStop = getTabStop(
-          currentItems,
-          (isNewSelection && selectedTab) || undefined,
-        );
+        activeTabStop = getTabStop(currentItems, selectedTab);
       }
     });
   });
