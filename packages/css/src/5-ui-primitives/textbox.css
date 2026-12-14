@@ -17,12 +17,13 @@
   border-radius: var(--interactive-control-border-radius-rounded-size);
 }
 
+/* At full opacity, where browsers fade it: 4.5:1, also on an invalid field. */
 .dusk-textbox::placeholder {
-  color: var(--_textbox-text-color);
+  color: var(--interactive-field-placeholder-text-color);
+  opacity: 1;
 }
 
-.dusk-textbox:disabled,
-.dusk-textbox::placeholder {
+.dusk-textbox:disabled {
   opacity: 0.5;
 }
 
