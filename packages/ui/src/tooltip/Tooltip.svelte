@@ -78,7 +78,10 @@
    * See `handleTooltipShow` function.
    */
   let activeTargetNode: ValidTarget | null = null;
+  let destroyed = false;
   let timeoutID = 0;
+  let intersectionObserver: IntersectionObserver | null = null;
+  let mutationObserver: MutationObserver | null = null;
   let tooltip = $state.raw({
     place: untrack(() => defaultPlace ?? DEFAULT_PLACE),
     text: "",
@@ -94,36 +97,12 @@
 
   function teardown(targetNode: Element) {
     clearTimeout(timeoutID);
-    intersectionObserver.disconnect();
-    mutationObserver.disconnect();
+    timeoutID = 0;
+    intersectionObserver?.disconnect();
+    mutationObserver?.disconnect();
     hide(targetNode);
     activeTargetNode = null;
   }
-
-  const intersectionObserver = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio <= 0 || !entry.target.isConnected) {
-      teardown(entry.target);
-    }
-  });
-
-  const mutationObserver = new MutationObserver((mutations) => {
-    mutations.forEach(({ target }) => {
-      // The "if" is for the type checker as we already
-      // know we have a valid target here
-      // istanbul ignore next
-      if (!isValidTarget(target)) {
-        return;
-      }
-
-      const { tooltipDisabled, tooltipText = "" } = target.dataset;
-
-      if (!target.isConnected || tooltipDisabled === "true") {
-        teardown(target);
-      } else {
-        tooltip = { ...tooltip, text: tooltipText };
-      }
-    });
-  });
 
   function handleBodyClick(event: MouseEvent) {
     if (
@@ -154,12 +133,16 @@
     );
 
     clearTimeout(timeoutID);
-    intersectionObserver.unobserve(targetNode);
-    mutationObserver.disconnect();
+    timeoutID = 0;
+    intersectionObserver?.unobserve(targetNode);
+    mutationObserver?.disconnect();
     activeTargetNode = null;
 
     if (delayHide) {
-      timeoutID = window.setTimeout(() => hide(targetNode), delayHide);
+      timeoutID = window.setTimeout(() => {
+        timeoutID = 0;
+        hide(targetNode);
+      }, delayHide);
     } else {
       hide(targetNode);
     }
@@ -187,9 +170,10 @@
 
     activeTargetNode = targetNode;
     clearTimeout(timeoutID);
+    timeoutID = 0;
     tooltip = { ...tooltip, text: tooltipText };
-    intersectionObserver.observe(targetNode);
-    mutationObserver.observe(targetNode, {
+    intersectionObserver?.observe(targetNode);
+    mutationObserver?.observe(targetNode, {
       attributeFilter: ["data-tooltip-disabled", "data-tooltip-text"],
       attributes: true,
     });
@@ -215,8 +199,8 @@
       strategy: "fixed",
     });
 
-    // Abort if the target changed or was cleared (e.g., by a hide event) during async positioning.
-    if (activeTargetNode !== targetNode) {
+    // Abort if unmounted or if the target changed/cleared during async positioning.
+    if (destroyed || activeTargetNode !== targetNode) {
       return;
     }
 
@@ -238,7 +222,12 @@
 
     if (delayShow) {
       timeoutID = window.setTimeout(() => {
-        if (targetNode.isConnected) {
+        timeoutID = 0;
+        if (
+          !destroyed &&
+          activeTargetNode === targetNode &&
+          targetNode.isConnected
+        ) {
           show();
         }
       }, delayShow);
@@ -248,6 +237,31 @@
   }
 
   onMount(() => {
+    intersectionObserver = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio <= 0 || !entry.target.isConnected) {
+        teardown(entry.target);
+      }
+    });
+
+    mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach(({ target }) => {
+        // The "if" is for the type checker as we already
+        // know we have a valid target here
+        // istanbul ignore next
+        if (!isValidTarget(target)) {
+          return;
+        }
+
+        const { tooltipDisabled, tooltipText = "" } = target.dataset;
+
+        if (!target.isConnected || tooltipDisabled === "true") {
+          teardown(target);
+        } else {
+          tooltip = { ...tooltip, text: tooltipText };
+        }
+      });
+    });
+
     const listeners = (
       [
         ["click", handleBodyClick],
@@ -262,9 +276,18 @@
     );
 
     return () => {
+      destroyed = true;
       listeners.forEach((off) => off());
-      intersectionObserver.disconnect();
-      mutationObserver.disconnect();
+      if (timeoutID) {
+        clearTimeout(timeoutID);
+        timeoutID = 0;
+      }
+      if (activeTargetNode) {
+        activeTargetNode.removeAttribute("aria-describedby");
+        activeTargetNode = null;
+      }
+      intersectionObserver?.disconnect();
+      mutationObserver?.disconnect();
     };
   });
 </script>

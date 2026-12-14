@@ -1,10 +1,12 @@
 import { mdiAccount, mdiHome } from "@mdi/js";
-import { fireEvent } from "@testing-library/svelte";
+import { fireEvent, render } from "@testing-library/svelte";
+import { flushSync } from "svelte";
 import { expect, it, vi } from "vitest";
 
 import type { AnyComponent } from "../__shared__/types.js";
 
 import { mount } from "./helpers.svelte.js";
+import { createReactiveItems } from "./tabListState.svelte.js";
 
 export const tabItems = [
   { id: "overview", label: "Overview" },
@@ -204,6 +206,27 @@ export function itBehavesAsTabList(
 
     expect(tabs[0]).toHaveAttribute("tabindex", "0");
     expect(getState()[0]).toBe(0);
+  });
+
+  it("should keep a valid tab stop when a reactive items array is mutated in place", () => {
+    const items = createReactiveItems([]);
+    const { container } = render(component, { props: { items } });
+
+    flushSync(() => {
+      items.push({ id: "a", label: "A" }, { id: "b", label: "B" });
+    });
+
+    const afterPush = container.querySelectorAll<HTMLLIElement>('[role="tab"]');
+    expect(afterPush[0]).toHaveAttribute("tabindex", "0");
+    expect(afterPush[1]).toHaveAttribute("tabindex", "-1");
+
+    flushSync(() => {
+      items.shift();
+    });
+
+    const afterShift =
+      container.querySelectorAll<HTMLLIElement>('[role="tab"]');
+    expect(afterShift[0]).toHaveAttribute("tabindex", "0");
   });
 
   it("should navigate tab IDs containing selector-significant characters", async () => {

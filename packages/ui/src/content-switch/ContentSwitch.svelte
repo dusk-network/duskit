@@ -38,13 +38,18 @@
   export const getRootElement = () => rootElement;
 
   let expandedTab: string | undefined = $state();
-  let focusableTab: string | undefined = $state();
+  let activeTabStop: string | undefined = $state();
   let previousSelectedTab: string | undefined;
+  const focusableTab = $derived(
+    hasTab(items, activeTabStop)
+      ? activeTabStop
+      : getTabStop(items, selectedTab),
+  );
 
   function handleTabsFocusout(event: FocusEvent & { currentTarget: Element }) {
     if (isLeavingTabList(event)) {
       expandedTab = selectedTab;
-      focusableTab = getTabStop(items, selectedTab);
+      activeTabStop = getTabStop(items, selectedTab);
     }
   }
 
@@ -52,7 +57,7 @@
     const clickedID = event.currentTarget.dataset.tabid as string;
 
     if (selectedTab !== clickedID) {
-      focusableTab = clickedID;
+      activeTabStop = clickedID;
       previousSelectedTab = clickedID;
       selectedTab = clickedID;
       onchange?.(clickedID);
@@ -63,12 +68,12 @@
     const { tabid } = event.currentTarget.dataset;
 
     expandedTab = tabid;
-    focusableTab = tabid;
+    activeTabStop = tabid;
   }
 
   function handleTabKeyDown(event: TabEvent<KeyboardEvent>) {
     handleTabListKeyDown(event, items, handleTabClick, (id) => {
-      focusableTab = id;
+      activeTabStop = id;
     });
   }
 
@@ -83,12 +88,12 @@
   $effect.pre(() => {
     const isNewSelection = selectedTab !== previousSelectedTab;
     const currentItems = items;
+    const isFocusableTabGone = !hasTab(currentItems, activeTabStop);
 
     previousSelectedTab = selectedTab;
 
     untrack(() => {
       const hasFocusWithin = rootElement?.contains(document.activeElement);
-      const isFocusableTabGone = !hasTab(currentItems, focusableTab);
 
       if (isNewSelection || isFocusableTabGone) {
         expandedTab = selectedTab;
@@ -96,7 +101,7 @@
 
       // a focused tab stays focusable until it's removed
       if (isFocusableTabGone || (isNewSelection && !hasFocusWithin)) {
-        focusableTab = getTabStop(
+        activeTabStop = getTabStop(
           currentItems,
           (isNewSelection && selectedTab) || undefined,
         );

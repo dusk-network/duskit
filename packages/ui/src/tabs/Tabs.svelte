@@ -43,8 +43,13 @@
 
   let rafID = 0;
   let tabsList: HTMLUListElement;
-  let focusableTab: string | undefined = $state();
+  let activeTabStop: string | undefined = $state();
   let previousSelectedTab: string | undefined;
+  const focusableTab = $derived(
+    hasTab(items, activeTabStop)
+      ? activeTabStop
+      : getTabStop(items, selectedTab),
+  );
   let scrollStatus = $state.raw({
     canScroll: false,
     canScrollLeft: false,
@@ -106,19 +111,19 @@
   }
 
   function handleTabFocusin(event: TabEvent) {
-    focusableTab = event.currentTarget.dataset.tabid;
+    activeTabStop = event.currentTarget.dataset.tabid;
     event.currentTarget.scrollIntoView(smoothScrollOptions);
   }
 
   function handleTabsFocusout(event: FocusEvent & { currentTarget: Element }) {
     if (isLeavingTabList(event)) {
-      focusableTab = getTabStop(items, selectedTab);
+      activeTabStop = getTabStop(items, selectedTab);
     }
   }
 
   function handleTabKeyDown(event: TabEvent<KeyboardEvent>) {
     handleTabListKeyDown(event, items, handleTabClick, (id) => {
-      focusableTab = id;
+      activeTabStop = id;
     });
   }
 
@@ -164,6 +169,7 @@
   $effect.pre(() => {
     const isNewSelection = selectedTab !== previousSelectedTab;
     const currentItems = items;
+    const tabExists = hasTab(currentItems, activeTabStop);
 
     previousSelectedTab = selectedTab;
 
@@ -171,11 +177,8 @@
       const hasFocusWithin = tabsList?.contains(document.activeElement);
 
       // a focused tab stays focusable until it's removed
-      if (
-        !hasTab(currentItems, focusableTab) ||
-        (isNewSelection && !hasFocusWithin)
-      ) {
-        focusableTab = getTabStop(
+      if (!tabExists || (isNewSelection && !hasFocusWithin)) {
+        activeTabStop = getTabStop(
           currentItems,
           (isNewSelection && selectedTab) || undefined,
         );

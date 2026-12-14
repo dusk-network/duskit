@@ -56,6 +56,7 @@ describe("QrCode", () => {
     // Loading state
     expect(element).toHaveClass("dusk-qr-code", "dusk-suspense--gap--medium");
     expect(element.querySelector(".dusk-throbber")).not.toBeNull();
+    expect(element.querySelector('[role="progressbar"]')).not.toBeNull();
     expect(await getImage()).toStrictEqual([
       "some alt text",
       "fake-data-url",

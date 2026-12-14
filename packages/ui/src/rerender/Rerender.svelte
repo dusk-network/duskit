@@ -22,7 +22,8 @@
 
   let { children, generateValue, interval = 1000 }: Props = $props();
 
-  let value: T | undefined = $state.raw();
+  let lastGenerator = untrack(() => generateValue);
+  let value: T | undefined = $state.raw(untrack(() => lastGenerator?.()));
   let updateFlag = $state(0);
 
   function updateValueIfNeeded(generator: Props["generateValue"]) {
@@ -39,7 +40,10 @@
   $effect.pre(() => {
     const generator = generateValue;
 
-    untrack(() => updateValueIfNeeded(generator));
+    if (generator !== lastGenerator) {
+      lastGenerator = generator;
+      untrack(() => updateValueIfNeeded(generator));
+    }
   });
 
   /**

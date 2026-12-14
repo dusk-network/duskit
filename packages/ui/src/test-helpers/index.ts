@@ -43,9 +43,19 @@ export function mockReadableStore<T>(initialValue: T): Readable<T> & {
 export const htmlSnippet = (markup: string): Snippet<any[]> =>
   createRawSnippet(() => ({ render: () => markup }));
 
+const htmlEscapes: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
 /** A snippet rendering the given text in a `span`. */
 export const textSnippet = (text: string) =>
-  htmlSnippet(`<span>${text}</span>`);
+  htmlSnippet(
+    `<span>${text.replace(/[&<>"']/g, (ch) => htmlEscapes[ch])}</span>`,
+  );
 
 /** Creates a renderer passing the given text as the component's `children`. */
 export const renderWithSlots =

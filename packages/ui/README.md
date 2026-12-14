@@ -30,7 +30,7 @@ npm install @duskit/ui @duskit/css --save
 
 ### Peer Requirements
 
-- **Svelte:** `^5.0.0`. The components are written with runes and snippets.
+- **Svelte:** `^5.19.0`. The components are written with runes, snippets, and `ClassValue` class arrays.
 - **`@duskit/css`:** `^3.0.0`. The components consume its "Layer 3" design tokens and import the class primitives they are built on (`@duskit/css/primitives/button.css` and the like) by themselves. Your application has to provide the tokens, by importing `@duskit/css/main.css`, or `@duskit/css/tokens.css` and the category contracts if it brings its own base styles.
 - **`@testing-library/svelte` (optional):** only needed by the `@duskit/ui/test-helpers` entry point.
 

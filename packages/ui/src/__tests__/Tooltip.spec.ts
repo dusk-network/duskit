@@ -172,6 +172,32 @@ describe("Tooltip", () => {
     expect(clearTimeoutSpy).not.toHaveBeenCalled();
   });
 
+  it("should cancel pending show timers and ignore late positioning after unmount", async () => {
+    let resolvePosition!: (value: {
+      middlewareData: Record<string, unknown>;
+      placement: string;
+      x: number;
+      y: number;
+    }) => void;
+    vi.mocked(computePosition).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolvePosition = resolve as typeof resolvePosition;
+        }) as ReturnType<typeof computePosition>,
+    );
+
+    const { unmount } = mountTooltip({ defaultDelayShow: 100 });
+
+    await fireEvent.mouseEnter(target);
+    unmount();
+
+    resolvePosition({ middlewareData: {}, placement: "top", x: 10, y: 20 });
+    await Promise.resolve();
+    vi.runAllTimers();
+
+    expect(target).not.toHaveAttribute("aria-describedby");
+  });
+
   it("should leave the tip's cross axis to Floating UI", () => {
     const styleElement = addToBody(document.createElement("style"));
 
