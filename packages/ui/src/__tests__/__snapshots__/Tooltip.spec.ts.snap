@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Tooltip > should render the Tooltip component 1`] = `
+<div
+  aria-hidden="true"
+  class="dusk-tooltip dusk-tooltip--place--bottom"
+  data-side="bottom"
+  id="tooltip-id"
+  role="tooltip"
+  style="left: 0px; top: 0px;"
+>
+  
+  <span
+    aria-hidden="true"
+    class="dusk-tooltip__tip"
+  />
+</div>
+`;

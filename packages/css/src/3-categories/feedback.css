@@ -27,14 +27,6 @@
   --feedback-heading-text-size: var(--text-heading-sm);
   --feedback-heading-text-letter-spacing: normal;
 
-  /*
-   * Short, human-readable prose and descriptive text within feedback components
-   * (e.g., alert messages, toast descriptions, inline status text)
-   */
-  --feedback-label-text-family: var(--sans-font-family);
-  --feedback-label-text-size: var(--text-body-sm);
-  --feedback-label-text-letter-spacing: normal;
-
   /* Descriptive messages (e.g. banners and toasts) */
   --feedback-message-text-family: var(--sans-font-family);
   --feedback-message-text-size: var(--text-body-md);
@@ -53,9 +45,12 @@
   --feedback-title-text-size: var(--text-heading-xs);
   --feedback-title-text-letter-spacing: normal;
 
-  /* --- Indicators (e.g. notification counters, dot badges) --- */
-  --feedback-indicator-alert-bg-color: var(--status-error-strong-color);
-  --feedback-indicator-alert-text-color: var(--on-status-error-strong-color);
+  /* --- Test network notice (e.g. the strip above a testnet app) --- */
+  --feedback-testnet-bg-color: var(--testnet-subtle-color);
+  --feedback-testnet-border-color: oklch(
+    from var(--on-testnet-subtle-color) l c h / 25%
+  );
+  --feedback-testnet-text-color: var(--on-testnet-subtle-color);
 
   /* --- Meter (e.g. progress bars, capacity indicators) --- */
   --feedback-meter-track-compact-block-size: var(--space-xxs);

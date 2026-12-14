@@ -1,0 +1,146 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Table > should render the Table component using the provided descriptors 1`] = `
+<table
+  class="dusk-table"
+>
+  <!---->
+  <thead
+    class="dusk-table__head"
+  >
+    <tr
+      class="dusk-table__row"
+    >
+      <th
+        aria-sort="none"
+        class="dusk-table__head-cell"
+        data-column="name"
+        scope="col"
+      >
+        <button
+          class="dusk-button dusk-button--type--button dusk-button--variant--naked dusk-button--size--small dusk-icon-button--labeled dusk-table__sort-button"
+          type="button"
+        >
+          <!---->
+          <!---->
+          <!---->
+          <span
+            class="dusk-button__text"
+          >
+            Full Name
+          </span>
+          
+          <!---->
+           
+          <!---->
+          <svg
+            class="dusk-icon dusk-icon--size--small dusk-button__icon"
+            role="graphics-symbol"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M17.45,17.55L12,23L6.55,17.55L7.96,16.14L11,19.17V4.83L7.96,7.86L6.55,6.45L12,1L17.45,6.45L16.04,7.86L13,4.83V19.17L16.04,16.14L17.45,17.55Z"
+            />
+            <!---->
+          </svg>
+          
+          <!---->
+          
+          <!---->
+        </button>
+        <!---->
+      </th>
+      <th
+        aria-sort="none"
+        class="dusk-table__head-cell"
+        data-column="posts"
+        scope="col"
+      >
+        <button
+          class="dusk-button dusk-button--type--button dusk-button--variant--naked dusk-button--size--small dusk-icon-button--labeled dusk-table__sort-button"
+          type="button"
+        >
+          <!---->
+          <!---->
+          <!---->
+          <span
+            class="dusk-button__text"
+          >
+            Post Count
+          </span>
+          
+          <!---->
+           
+          <!---->
+          <svg
+            class="dusk-icon dusk-icon--size--small dusk-button__icon"
+            role="graphics-symbol"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M17.45,17.55L12,23L6.55,17.55L7.96,16.14L11,19.17V4.83L7.96,7.86L6.55,6.45L12,1L17.45,6.45L16.04,7.86L13,4.83V19.17L16.04,16.14L17.45,17.55Z"
+            />
+            <!---->
+          </svg>
+          
+          <!---->
+          
+          <!---->
+        </button>
+        <!---->
+      </th>
+      <th
+        aria-sort="none"
+        class="dusk-table__head-cell"
+        data-column="actions"
+        scope="col"
+      >
+        <span
+          class="dusk-table__head-cell-text"
+        >
+          Actions
+        </span>
+        <!---->
+      </th>
+      
+    </tr>
+  </thead>
+  <tbody
+    class="dusk-table__body"
+  >
+    <tr
+      class="dusk-table__row"
+    >
+      <td
+        class="dusk-table__cell"
+        data-column="name"
+      >
+        Jane Doe
+        <!---->
+      </td>
+      <td
+        class="dusk-table__cell"
+        data-column="posts"
+      >
+        Total: 15 (2)
+        <!---->
+      </td>
+      <td
+        class="dusk-table__cell"
+        data-column="actions"
+      >
+        <!---->
+        <span
+          class="dusk-badge dusk-badge--variant--neutral"
+        >
+          Edit Jane Doe
+        </span>
+        
+        <!---->
+      </td>
+      
+    </tr>
+    
+  </tbody>
+</table>
+`;

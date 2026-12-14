@@ -1,0 +1,21 @@
+/* The notice across the top of an app that runs on a test network. */
+.dusk-testnet-strip {
+  overflow: hidden;
+  font-family: var(--feedback-message-text-family);
+  font-size: var(--feedback-message-text-size);
+  font-weight: 500;
+  color: var(--feedback-testnet-text-color);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: var(--feedback-testnet-bg-color);
+  border-block-end: var(--feedback-box-border-width) solid
+    var(--feedback-testnet-border-color);
+  padding-block: var(--feedback-box-compact-padding-block);
+  padding-inline: var(--feedback-box-standard-padding-inline);
+}
+
+/* For a notice too long for one line on a narrow screen. */
+.dusk-testnet-strip--wrap {
+  white-space: normal;
+}

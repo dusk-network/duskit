@@ -46,4 +46,10 @@
   --red-600: #b42318;
   --red-800: #7f1d14;
   --red-950: #221010;
+
+  /* Violet (test networks) */
+  --violet-50: #eeebfb;
+  --violet-300: #b9aeff;
+  --violet-600: #5b4bc4;
+  --violet-950: #1b1830;
 }

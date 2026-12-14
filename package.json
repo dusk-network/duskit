@@ -25,6 +25,7 @@
   "private": true,
   "repository": "https://github.com/dusk-network/duskit",
   "scripts": {
+    "build": "npm run build --workspaces --if-present",
     "changeset": "changeset",
     "checks": "npm run checks --workspaces --if-present",
     "clean": "npm run clean --workspaces --if-present && node scripts/clean.js package-lock.json node_modules",
@@ -32,7 +33,7 @@
     "format:check": "prettier .github config scripts eslint.config.js package.json vitest.config.js --check && npm run format:check --workspaces --if-present",
     "lint": "eslint config scripts && npm run lint --workspaces --if-present",
     "lint:fix": "eslint config scripts --fix && npm run lint:fix --workspaces --if-present",
-    "release": "changeset publish",
+    "release": "npm run build && changeset publish",
     "test": "npm run test --workspaces --if-present",
     "test:coverage": "npm run test:coverage --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
@@ -41,18 +42,7 @@
   "type": "module",
   "workspaces": [
     "packages/css",
-    "packages/date",
-    "packages/encoding",
-    "packages/error",
-    "packages/http",
-    "packages/icons",
-    "packages/math",
-    "packages/promise",
-    "packages/string",
-    "packages/svelte-actions",
-    "packages/svelte-stores",
-    "packages/test-helpers",
-    "packages/components"
+    "packages/ui"
   ],
   "devDependencies": {
     "@changesets/changelog-github": "0.7.0",

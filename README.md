@@ -1,19 +1,8 @@
 # Duskit
 
 [![Duskit CI](https://github.com/dusk-network/duskit/actions/workflows/ci.yml/badge.svg)](https://github.com/dusk-network/duskit/actions/workflows/ci.yml)
-[![NPM version](https://img.shields.io/npm/v/@duskit/components.svg?label=%40duskit%2Fcomponents)](https://www.npmjs.com/package/@duskit/components)
 [![NPM version](https://img.shields.io/npm/v/@duskit/css.svg?label=%40duskit%2Fcss)](https://www.npmjs.com/package/@duskit/css)
-[![NPM version](https://img.shields.io/npm/v/@duskit/date.svg?label=%40duskit%2Fdate)](https://www.npmjs.com/package/@duskit/date)
-[![NPM version](https://img.shields.io/npm/v/@duskit/encoding.svg?label=%40duskit%2Fencoding)](https://www.npmjs.com/package/@duskit/encoding)
-[![NPM version](https://img.shields.io/npm/v/@duskit/error.svg?label=%40duskit%2Ferror)](https://www.npmjs.com/package/@duskit/error)
-[![NPM version](https://img.shields.io/npm/v/@duskit/http.svg?label=%40duskit%2Fhttp)](https://www.npmjs.com/package/@duskit/http)
-[![NPM version](https://img.shields.io/npm/v/@duskit/icons.svg?label=%40duskit%2Ficons)](https://www.npmjs.com/package/@duskit/icons)
-[![NPM version](https://img.shields.io/npm/v/@duskit/math.svg?label=%40duskit%2Fmath)](https://www.npmjs.com/package/@duskit/math)
-[![NPM version](https://img.shields.io/npm/v/@duskit/promise.svg?label=%40duskit%2Fpromise)](https://www.npmjs.com/package/@duskit/promise)
-[![NPM version](https://img.shields.io/npm/v/@duskit/string.svg?label=%40duskit%2Fstring)](https://www.npmjs.com/package/@duskit/string)
-[![NPM version](https://img.shields.io/npm/v/@duskit/svelte-actions.svg?label=%40duskit%2Fsvelte-actions)](https://www.npmjs.com/package/@duskit/svelte-actions)
-[![NPM version](https://img.shields.io/npm/v/@duskit/svelte-stores.svg?label=%40duskit%2Fsvelte-stores)](https://www.npmjs.com/package/@duskit/svelte-stores)
-[![NPM version](https://img.shields.io/npm/v/@duskit/test-helpers.svg?label=%40duskit%2Ftest-helpers)](https://www.npmjs.com/package/@duskit/test-helpers)
+[![NPM version](https://img.shields.io/npm/v/@duskit/ui.svg?label=%40duskit%2Fui)](https://www.npmjs.com/package/@duskit/ui)
 
 Duskit (Dusk Kit) contains Svelte components and JS utilities that can help you quickly build a Dusk web app.
 
@@ -26,7 +15,7 @@ Duskit (Dusk Kit) contains Svelte components and JS utilities that can help you 
 
 ## Dev environment
 
-The dev environment assumes that you have at least Node.js v22.15.0 installed. The LTS version is 22.15.0 at the time of writing.
+The dev environment assumes that you have at least Node.js v24 installed.
 
 Duskit is a monorepo managed with [npm workspaces](https://docs.npmjs.com/cli/v10/using-npm/workspaces).
 
@@ -43,10 +32,10 @@ Example for a fictional dev dependency called "foo-bar":
 npm install foo-bar --save-dev --save-exact --workspaces
 ```
 
-To install the same additional dependency for a single package, like the `http` one for example:
+To install the same additional dependency for a single package, like the `ui` one for example:
 
 ```bash
-npm install foo-bar --save-dev --save-exact --workspace=packages/http
+npm install foo-bar --save-dev --save-exact --workspace=packages/ui
 ```
 
 Alternatively you can move to a package root and install the dependency from there as usual.
@@ -56,19 +45,8 @@ Alternatively you can move to a package root and install the dependency from the
 
 ## Packages
 
-- [@duskit/components](packages/components/README.md)
-- [@duskit/css](packages/css/README.md)
-- [@duskit/date](packages/date/README.md)
-- [@duskit/encoding](packages/encoding/README.md)
-- [@duskit/error](packages/error/README.md)
-- [@duskit/http](packages/http/README.md)
-- [@duskit/icons](packages/icons/README.md)
-- [@duskit/math](packages/math/README.md)
-- [@duskit/promise](packages/promise/README.md)
-- [@duskit/string](packages/string/README.md)
-- [@duskit/svelte-actions](packages/svelte-actions/README.md)
-- [@duskit/svelte-stores](packages/svelte-stores/README.md)
-- [@duskit/test-helpers](packages/test-helpers/README.md)
+- [@duskit/css](packages/css/README.md): the design tokens, the base styles and the plain-CSS UI primitives
+- [@duskit/ui](packages/ui/README.md): the Svelte components and the JS utilities, the latter under their own entry points (`@duskit/ui/http`, `@duskit/ui/svelte-stores` and so on)
 
 <p align="right"><a href="#toc">[back to TOC]</a></p>
 
@@ -80,24 +58,25 @@ The following commands act on all packages in the monorepo, where applicable, on
 If you want instead to run a command for a single package you can use the `--workspace` flag:
 
 ```bash
-npm test --workspace=packages/http
+npm test --workspace=packages/ui
 ```
 
-This executes tests only for the [@duskit/http](packages/http/README.md) package.
+This executes tests only for the [@duskit/ui](packages/ui/README.md) package.
 
 Alternatively you can move to the package's folder and run the appropriate command from there.
 Refer to the package's README to see which commands are available.
 
 **N.B.** the `changeset`, `release` and `version-packages` scripts are commands related to the whole monorepo and cannot be run from a single package.
 
+- `npm run build` - builds the packages that are published compiled (`@duskit/ui`)
 - `npm run changeset` - shows an interactive shell to [create][changeset-add] a new changeset entry
-- `npm run checks` - runs all health checks (formatting, linting, type checking, tests)
+- `npm run checks` - runs all health checks (formatting, linting, type checking, tests, build)
 - `npm run clean` - runs the `clean` script for all packages (currently removes all `coverage` and `node_modules` folders)
 - `npm run format` - fixes the formatting in all files
 - `npm run format:check` - performs the formatting check
 - `npm run lint` - performs the linting check
 - `npm run lint:fix` - fixes, where possible, linting errors
-- `npm run release` - [publishes][changeset-publish] a new release
+- `npm run release` - builds the packages and [publishes][changeset-publish] a new release
 - `npm run test` - runs the test suite
 - `npm run test:coverage` - runs the test suite and generates the code coverage report in the `coverage` folder of each package
 - `npm run typecheck` - runs the type checker

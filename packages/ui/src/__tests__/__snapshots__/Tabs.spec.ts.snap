@@ -1,0 +1,143 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Tabs > should render a "Tabs" component and reset its scroll status if no tab is selected 1`] = `
+<div
+  class="dusk-tabs"
+>
+  <button
+    class="dusk-button dusk-button--type--button dusk-button--variant--naked dusk-button--size--default dusk-icon-button dusk-tab-scroll-button"
+    disabled=""
+    tabindex="-1"
+    type="button"
+  >
+    <!---->
+    <!---->
+    <!---->
+    <svg
+      class="dusk-icon dusk-icon--size--default dusk-button__icon"
+      role="graphics-symbol"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"
+      />
+      <!---->
+    </svg>
+    
+    <!---->
+     
+    <!---->
+    
+    <!---->
+    
+    <!---->
+  </button>
+  <!---->
+   
+  <ul
+    class="dusk-tabs-list"
+    role="tablist"
+  >
+    <li
+      aria-selected="false"
+      class="dusk-tab-item"
+      data-tabid="overview"
+      role="tab"
+      tabindex="0"
+    >
+      <!---->
+      <!---->
+      <span
+        class="dusk-tab-label"
+      >
+        Overview
+      </span>
+      
+      
+      <!---->
+    </li>
+    <li
+      aria-selected="false"
+      class="dusk-tab-item"
+      data-tabid="details"
+      role="tab"
+      tabindex="-1"
+    >
+      <!---->
+      <!---->
+      <span
+        class="dusk-tab-label"
+      >
+        Details
+      </span>
+      
+      
+      <!---->
+    </li>
+    <li
+      aria-selected="false"
+      class="dusk-tab-item"
+      data-tabid="icon-before"
+      role="tab"
+      tabindex="-1"
+    >
+      <!---->
+      <!---->
+      <!---->
+      <svg
+        class="dusk-icon dusk-icon--size--default"
+        role="graphics-symbol"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"
+        />
+        <!---->
+      </svg>
+      
+      <!---->
+       
+      <!---->
+      <span
+        class="dusk-tab-label"
+      >
+        Icon before
+      </span>
+      
+      <!---->
+      
+      <!---->
+    </li>
+    
+  </ul>
+   
+  <button
+    class="dusk-button dusk-button--type--button dusk-button--variant--naked dusk-button--size--default dusk-icon-button dusk-tab-scroll-button"
+    tabindex="-1"
+    type="button"
+  >
+    <!---->
+    <!---->
+    <!---->
+    <svg
+      class="dusk-icon dusk-icon--size--default dusk-button__icon"
+      role="graphics-symbol"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"
+      />
+      <!---->
+    </svg>
+    
+    <!---->
+     
+    <!---->
+    
+    <!---->
+    
+    <!---->
+  </button>
+  <!---->
+</div>
+`;

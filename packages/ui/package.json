@@ -1,0 +1,137 @@
+{
+  "author": {
+    "name": "Dusk Network B.V.",
+    "url": "https://dusk.network/",
+    "mail": "info@dusk.network"
+  },
+  "bugs": {
+    "url": "https://github.com/dusk-network/duskit/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./date": {
+      "types": "./dist/date/index.d.ts",
+      "default": "./dist/date/index.js"
+    },
+    "./encoding": {
+      "types": "./dist/encoding/index.d.ts",
+      "default": "./dist/encoding/index.js"
+    },
+    "./error": {
+      "types": "./dist/error/index.d.ts",
+      "default": "./dist/error/index.js"
+    },
+    "./http": {
+      "types": "./dist/http/index.d.ts",
+      "default": "./dist/http/index.js"
+    },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
+    },
+    "./math": {
+      "types": "./dist/math/index.d.ts",
+      "default": "./dist/math/index.js"
+    },
+    "./promise": {
+      "types": "./dist/promise/index.d.ts",
+      "default": "./dist/promise/index.js"
+    },
+    "./string": {
+      "types": "./dist/string/index.d.ts",
+      "default": "./dist/string/index.js"
+    },
+    "./svelte-actions": {
+      "types": "./dist/svelte-actions/index.d.ts",
+      "default": "./dist/svelte-actions/index.js"
+    },
+    "./svelte-stores": {
+      "types": "./dist/svelte-stores/index.d.ts",
+      "default": "./dist/svelte-stores/index.js"
+    },
+    "./test-helpers": {
+      "types": "./dist/test-helpers/index.d.ts",
+      "svelte": "./dist/test-helpers/index.js",
+      "default": "./dist/test-helpers/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/__tests__",
+    "!dist/**/.DS_Store"
+  ],
+  "license": "MIT",
+  "name": "@duskit/ui",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:dusk-network/duskit.git",
+    "directory": "packages/ui"
+  },
+  "scripts": {
+    "build": "svelte-package --input src --output dist",
+    "checks": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build",
+    "clean": "node ../../scripts/clean.js node_modules coverage dist .svelte-kit",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "npm run lint:code && npm run lint:styles",
+    "lint:code": "eslint .",
+    "lint:fix": "eslint . --fix && stylelint --quiet --rd 'src/**/*.css' --fix",
+    "lint:styles": "stylelint --quiet --rd 'src/**/*.css'",
+    "prepack": "npm run build",
+    "test": "vitest --run",
+    "test:coverage": "vitest --run --coverage.enabled",
+    "test:watch": "vitest",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "typecheck:watch": "svelte-check --tsconfig ./tsconfig.json --watch --fail-on-warnings"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "svelte": "./dist/index.js",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "version": "5.1.0",
+  "dependencies": {
+    "@floating-ui/dom": "1.7.6",
+    "@mdi/js": "7.4.47",
+    "qrcode": "1.5.4"
+  },
+  "peerDependencies": {
+    "@duskit/css": "^3.0.0",
+    "@testing-library/svelte": "^5.3.1",
+    "svelte": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@testing-library/svelte": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@duskit/css": "*",
+    "@juggle/resize-observer": "3.4.0",
+    "@sveltejs/package": "2.5.8",
+    "@sveltejs/vite-plugin-svelte": "7.1.2",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/svelte": "5.3.1",
+    "@tsconfig/svelte": "5.0.8",
+    "@types/qrcode": "1.5.6",
+    "@vitest/coverage-istanbul": "4.1.12",
+    "eslint": "9.39.4",
+    "eslint-plugin-svelte": "3.19.0",
+    "jsdom": "29.1.1",
+    "prettier": "3.8.4",
+    "stylelint": "16.26.1",
+    "stylelint-config-standard": "39.0.1",
+    "svelte": "5.56.4",
+    "svelte-check": "4.7.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "4.1.12",
+    "vitest-canvas-mock": "1.1.4"
+  }
+}

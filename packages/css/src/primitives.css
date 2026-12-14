@@ -1,0 +1,25 @@
+/**
+ * UI PRIMITIVES
+ *
+ * The plain classes of Dusk's interfaces, with the tokens they stand on:
+ * pill buttons, fields, cards and groups, key-value lists, data rows,
+ * status badges and the test network strip. No reset, no base element
+ * rules, no font faces and no build step: for apps that bring their own,
+ * whatever they are written with.
+ */
+@layer categories;
+
+@import url("./0-primitives/colors.css");
+@import url("./0-primitives/sizes.css");
+@import url("./1-theme/theme.css");
+@import url("./3-categories/display.css") layer(categories);
+@import url("./3-categories/interactive.css") layer(categories);
+@import url("./3-categories/layout.css") layer(categories);
+@import url("./3-categories/feedback.css") layer(categories);
+@import url("./5-ui-primitives/badge.css");
+@import url("./5-ui-primitives/button.css");
+@import url("./5-ui-primitives/card.css");
+@import url("./5-ui-primitives/data.css");
+@import url("./5-ui-primitives/select.css");
+@import url("./5-ui-primitives/testnet-strip.css");
+@import url("./5-ui-primitives/textbox.css");

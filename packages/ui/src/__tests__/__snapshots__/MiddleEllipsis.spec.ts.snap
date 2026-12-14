@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MiddleEllipsis > should render the full text in a \`pre\` element when there is enough space 1`] = `
+<pre
+  class="dusk-middle-ellipsis"
+>
+  Short text
+  
+</pre>
+`;

@@ -11,6 +11,8 @@
     "./main.css": "./src/main.css",
     "./tokens.css": "./src/tokens.css",
     "./fonts.css": "./src/2-base/fonts.css",
+    "./primitives.css": "./src/primitives.css",
+    "./primitives/*": "./src/5-ui-primitives/*",
     "./src/*": "./src/*",
     "./fonts/*": "./fonts/*"
   },
