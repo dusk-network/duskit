@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AnchorButton > should render the \`AnchorButton\` component 1`] = `
+<a
+  aria-disabled="false"
+  class="dusk-anchor dusk-anchor-button dusk-anchor-button--variant--primary dusk-anchor-button--size--default"
+  href="/some-url"
+>
+  <!---->
+  <!---->
+  <span
+    class="dusk-anchor-button__text"
+  >
+    some text
+  </span>
+  
+  
+  <!---->
+</a>
+`;

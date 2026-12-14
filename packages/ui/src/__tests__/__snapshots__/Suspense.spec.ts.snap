@@ -1,0 +1,59 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Suspense > should be able to render the \`Suspense\` in a failure state with the "alert" variant as a default 1`] = `
+<div
+  class="dusk-suspense dusk-suspense--gap--medium"
+>
+  <!---->
+  <!---->
+  <!---->
+  <div
+    class="dusk-error-alert dusk-error-alert--gap--medium dusk-suspense__error"
+  >
+    <!---->
+    <svg
+      class="dusk-icon dusk-icon--size--default dusk-error-alert__icon"
+      role="graphics-symbol"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M20 6.91L17.09 4L12 9.09L6.91 4L4 6.91L9.09 12L4 17.09L6.91 20L12 14.91L17.09 20L20 17.09L14.91 12L20 6.91Z"
+      />
+      <!---->
+    </svg>
+    
+    <!---->
+     
+    <!---->
+     
+    <!---->
+    <details
+      class="dusk-error-details dusk-error-alert__error-details"
+    >
+      <summary
+        class="dusk-error-details__summary"
+      >
+        Error
+      </summary>
+       
+      <pre
+        class="dusk-error-details__error"
+      >
+        
+			some error
+		
+      </pre>
+    </details>
+    
+    <!---->
+  </div>
+  <!---->
+   
+  <!---->
+  <!---->
+   
+  <!---->
+  
+  
+</div>
+`;

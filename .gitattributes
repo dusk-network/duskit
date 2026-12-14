@@ -1,0 +1,2 @@
+# Snapshots are generated: their whitespace is the rendered markup.
+*.snap -whitespace

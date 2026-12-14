@@ -16,7 +16,7 @@ This package currently operates as a hybrid: part strict design system, part arc
 
 ## Dev environment
 
-The dev environment assumes that you have at least Node.js v22.15.0 installed. The LTS version is 24.15.0 at the time of writing.
+The dev environment assumes that you have at least Node.js v24 installed.
 
 This package is part of the [Duskit](https://github.com/dusk-network/duskit/) monorepo.
 Please refer to the [main README](../../README.md) for monorepo usage, changeset management and installation of dependencies.
@@ -63,6 +63,27 @@ If your application brings its own reset and base styles, import `@duskit/css/to
 @import "@duskit/css/tokens.css";
 ```
 
+### UI primitives only
+
+`@duskit/css/primitives.css` is a self-contained stylesheet for applications that aren't built with the Svelte components of `@duskit/ui`, or that want Dusk's look without the reset and the base element rules. It contains the tokens (primitives, theme and category contracts) and the plain classes built on them, and nothing else: no reset, no font faces, no utility framework and no build step are required.
+
+```css
+@import "@duskit/css/primitives.css";
+```
+
+| Classes                                                    | Purpose                                        |
+| ---------------------------------------------------------- | ---------------------------------------------- |
+| `.dusk-button`, `.dusk-anchor-button`, `.dusk-icon-button` | pill buttons, with their variants and sizes    |
+| `.dusk-textbox`, `.dusk-select`                            | fields                                         |
+| `.dusk-card`, `.dusk-group`                                | surfaces and groups of rows                    |
+| `.dusk-key-value`, `.dusk-data-row`                        | key-value lists and data rows                  |
+| `.dusk-badge`                                              | status badges                                  |
+| `.dusk-testnet-strip`                                      | the notice of an app running on a test network |
+
+Variants and sizes follow the `block--modifier--value` pattern, `dusk-button--variant--primary` for example; each file in `src/5-ui-primitives` lists its own. The same files can be imported one by one, as `@duskit/css/primitives/button.css`: in that case the tokens must come from `main.css`, or from `tokens.css` and the category contracts. This is what the `@duskit/ui` components do.
+
+The stylesheet declares the `categories` cascade layer only. When it is used together with `main.css`, import `main.css` first.
+
 > **Warning:** Only use `@import` if your CSS is processed by a build tool. Using native `@import` in an unbundled static CSS file will trigger sequential network requests (waterfall effect), significantly degrading the performance of your application.
 
 ### Cascade Order
@@ -93,6 +114,8 @@ This package comes with several npm scripts to help you maintain code quality, f
 - `npm run lint:code`: performs the linting checks for the code only
 - `npm run lint:styles` - performs the linting checks for the styles only
 - `npm run lint:fix`: fixes, where possible, linting errors
+- `npm run test` - runs the test suite
+- `npm run test:coverage` - runs the test suite and generates the code coverage report in the `coverage` folder
 - `npm run test:watch` - runs the test suite in watch mode
 - `npm run typecheck` - runs the type checker
 - `npm run typecheck:watch` - runs the type checker in watch mode

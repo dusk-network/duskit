@@ -1,0 +1,101 @@
+/**
+ * Grouped data, as the details and the lists of the Dusk wallets and
+ * of the explorer: a surface holding rows, one hairline between them.
+ */
+.dusk-group {
+  display: flex;
+  overflow: hidden;
+  color: var(--layout-surface-text-color);
+  flex-direction: column;
+  background-color: var(--layout-surface-bg-color);
+  border-radius: var(--layout-box-radius-rounded-size);
+}
+
+.dusk-group--variant--layer {
+  color: var(--layout-surface-layer-text-color);
+  background-color: var(--layout-surface-layer-bg-color);
+}
+
+.dusk-group--variant--outline {
+  color: inherit;
+  background-color: transparent;
+  border: var(--layout-box-border-width) solid
+    var(--layout-boundary-subtle-color);
+}
+
+/* A label with its value, and the row of a list. */
+.dusk-key-value,
+.dusk-data-row {
+  display: flex;
+  min-block-size: var(--interactive-control-standard-min-block-size);
+  margin: 0;
+  font-family: var(--layout-body-text-family);
+  font-size: var(--layout-body-text-size);
+  align-items: center;
+  gap: var(--layout-box-compact-gap);
+  padding-block: var(--layout-box-compact-padding-block);
+  padding-inline: var(--layout-box-standard-padding-inline);
+}
+
+:is(.dusk-key-value, .dusk-data-row) + :is(.dusk-key-value, .dusk-data-row) {
+  border-block-start: var(--layout-box-border-width) solid
+    var(--layout-boundary-subtle-color);
+}
+
+.dusk-key-value {
+  justify-content: space-between;
+}
+
+.dusk-key-value__label,
+.dusk-data-row__meta {
+  color: var(--layout-muted-text-color);
+}
+
+.dusk-key-value__label {
+  flex: none;
+}
+
+/* A long value, as an address, wraps under its label's line. */
+.dusk-key-value__value,
+.dusk-data-row__end {
+  min-inline-size: 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* Two lines, one under the other: what it is, and a quieter line about it. */
+.dusk-data-row__main {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  flex-direction: column;
+}
+
+.dusk-data-row__meta {
+  font-family: var(--layout-label-text-family);
+  font-size: var(--layout-label-text-size);
+}
+
+.dusk-data-row__end {
+  flex: none;
+}
+
+/* A row that is a link or a button answers the pointer. */
+:is(a, button).dusk-data-row {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:is(a, button).dusk-data-row:hover {
+  background-color: var(--layout-surface-layer-bg-color);
+}
+
+:is(a, button).dusk-data-row:focus-visible {
+  outline: var(--interactive-control-focus-ring-outline);
+  outline-offset: calc(
+    -1 * var(--interactive-control-focus-ring-outline-offset)
+  );
+}

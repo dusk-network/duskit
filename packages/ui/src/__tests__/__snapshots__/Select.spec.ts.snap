@@ -1,0 +1,57 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Select > should accept a grouped object as \`options\` and create option groups 1`] = `
+<select
+  class="dusk-select"
+>
+  <!---->
+  <!---->
+  <optgroup
+    label="Group one"
+  >
+    <!---->
+    <!---->
+    <option
+      value="1"
+    >
+      one
+    </option>
+    <option
+      value="2"
+    >
+      two
+    </option>
+    <option
+      disabled=""
+      value="3"
+    >
+      three
+    </option>
+    
+    <!---->
+    <!---->
+  </optgroup>
+  <optgroup
+    label="Group two"
+  >
+    <!---->
+    <!---->
+    <option
+      value="five"
+    >
+      five
+    </option>
+    <option
+      value="six"
+    >
+      six
+    </option>
+    
+    <!---->
+    <!---->
+  </optgroup>
+  
+  <!---->
+  <!---->
+</select>
+`;

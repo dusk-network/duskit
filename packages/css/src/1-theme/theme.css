@@ -90,6 +90,10 @@
   --on-status-warning-strong-color: white;
   --on-status-warning-subtle-color: var(--amber-600);
 
+  /* Test networks: violet, apart from every status */
+  --testnet-subtle-color: var(--violet-50);
+  --on-testnet-subtle-color: var(--violet-600);
+
   /* Common states (neutral / dormant) */
   --neutral-color: var(--grey-300);
   --neutral-subtle-color: var(--grey-150);
@@ -329,6 +333,10 @@
   --on-status-warning-color: var(--grey-1000);
   --on-status-warning-strong-color: var(--grey-1000);
   --on-status-warning-subtle-color: var(--amber-400);
+
+  /* Test networks: violet, apart from every status */
+  --testnet-subtle-color: var(--violet-950);
+  --on-testnet-subtle-color: var(--violet-300);
 
   /* Common states (neutral / dormant) */
   --neutral-color: var(--grey-700);

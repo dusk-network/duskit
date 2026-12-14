@@ -70,3 +70,6 @@ jobs:
 
       - name: Run the test suite
         run: npm run test:coverage
+
+      - name: Build the packages
+        run: npm run build

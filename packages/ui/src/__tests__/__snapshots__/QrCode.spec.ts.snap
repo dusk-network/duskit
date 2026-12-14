@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`QrCode > should render the \`QrCode\` component and update it when any of the QR code related props change 1`] = `
+<div
+  class="dusk-suspense dusk-suspense--gap--medium dusk-qr-code"
+>
+  <!---->
+  <!---->
+  <img
+    alt="some alt text"
+    class="dusk-qr-code__image"
+    height="500"
+    src="fake-data-url"
+    width="500"
+  />
+  
+  
+  
+</div>
+`;

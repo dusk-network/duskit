@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Switch > should render the "Switch" component with a default tab index of \`0\` 1`] = `
+<div
+  aria-checked="false"
+  aria-disabled="false"
+  class="dusk-switch"
+  role="switch"
+  tabindex="0"
+/>
+`;

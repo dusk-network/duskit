@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Card > should render all sections when the header, children and footer snippets are provided 1`] = `
+<div
+  class="dusk-card dusk-card--variant--surface"
+>
+  <!---->
+  <header
+    class="dusk-card__header"
+  >
+    <span>
+      Header Content
+    </span>
+    <!---->
+  </header>
+  <!---->
+   
+  <div
+    class="dusk-card__body"
+  >
+    <span>
+      Body Content
+    </span>
+    <!---->
+  </div>
+  <!---->
+   
+  <footer
+    class="dusk-card__footer"
+  >
+    <span>
+      Footer Content
+    </span>
+    <!---->
+  </footer>
+  <!---->
+  
+</div>
+`;

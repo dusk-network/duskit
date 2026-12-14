@@ -24,7 +24,7 @@ const getAtRules = (root, name) =>
 
 /** @param {postcss.AtRule} rule */
 const getImportPath = (rule) =>
-  /^url\("\.\/(.+)"\)$/.exec(rule.params)?.[1] ?? rule.params;
+  /^url\("\.\/(.+?)"\)/.exec(rule.params)?.[1] ?? rule.params;
 
 describe("Entry points", async () => {
   const { exports } = JSON.parse(
@@ -35,6 +35,7 @@ describe("Entry points", async () => {
     ["./main.css", "./src/main.css"],
     ["./tokens.css", "./src/tokens.css"],
     ["./fonts.css", "./src/2-base/fonts.css"],
+    ["./primitives.css", "./src/primitives.css"],
   ])("should export %s from an existing file", async (entry, target) => {
     expect(exports[entry]).toBe(target);
     await expect(access(fromPackage(target))).resolves.toBeUndefined();
@@ -43,6 +44,46 @@ describe("Entry points", async () => {
   it("should keep the wildcard exports", () => {
     expect(exports["./src/*"]).toBe("./src/*");
     expect(exports["./fonts/*"]).toBe("./fonts/*");
+    expect(exports["./primitives/*"]).toBe("./src/5-ui-primitives/*");
+  });
+
+  describe("primitives.css", async () => {
+    const root = await parseFile("src/primitives.css");
+    const imports = getAtRules(root, "import").map(getImportPath);
+
+    it("should import every UI primitive, and neither a reset nor base rules nor font faces", async () => {
+      const primitives = (await readdir(fromPackage("src/5-ui-primitives")))
+        .map((file) => `5-ui-primitives/${file}`)
+        .sort();
+
+      expect(primitives.length).toBeGreaterThan(0);
+      expect(imports.filter((path) => path.startsWith("5-"))).toStrictEqual(
+        primitives,
+      );
+      expect(imports.filter((path) => /^[24]-/.test(path))).toStrictEqual([]);
+    });
+
+    it("should define every custom property its files use", async () => {
+      /** @type {Set<string>} */
+      const defined = new Set();
+      /** @type {Set<string>} */
+      const used = new Set();
+
+      for (const path of imports) {
+        (await parseFile(`src/${path}`)).walkDecls((decl) => {
+          if (decl.prop.startsWith("--")) {
+            defined.add(decl.prop);
+          }
+
+          for (const [, name] of decl.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
+            used.add(name);
+          }
+        });
+      }
+
+      expect(used.size).toBeGreaterThan(0);
+      expect([...used].filter((name) => !defined.has(name))).toStrictEqual([]);
+    });
   });
 
   describe("tokens.css", async () => {

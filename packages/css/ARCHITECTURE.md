@@ -30,6 +30,7 @@ For a transparent ledger of these structural and packaging choices, see the para
     - [2.4.1 Strict Taxonomy and Property Sovereignty](#241-strict-taxonomy-and-property-sovereignty)
     - [2.4.2 Density over T-Shirt Sizes](#242-density-over-t-shirt-sizes)
   - [2.5 Layer 4: Utilities](#25-layer-4-utilities)
+  - [2.6 Layer 5: UI Primitives](#26-layer-5-ui-primitives)
 - [3\. The Contract Boundary](#3-the-contract-boundary)
   - [3.1 The Semantic Pipeline and the Prism Analogy](#31-the-semantic-pipeline-and-the-prism-analogy)
   - [3.2 Domain Pollution vs. Composition over Mirroring](#32-domain-pollution-vs-composition-over-mirroring)
@@ -112,11 +113,11 @@ The naming convention for tokens must prioritize the cognitive weight of an elem
 
 > **Terminology Notice: Architectural Layers vs. CSS Cascade Layers**
 >
-> In this document, the term "Layer" (0 through 4) refers exclusively to the abstract architectural boundaries governing taxonomy, semantic abstraction, and the dependency graph. It must not be confused with the native CSS Cascade Layers (`@layer`) feature, which operates strictly on runtime selector specificity.
+> In this document, the term "Layer" (0 through 5) refers exclusively to the abstract architectural boundaries governing taxonomy, semantic abstraction, and the dependency graph. It must not be confused with the native CSS Cascade Layers (`@layer`) feature, which operates strictly on runtime selector specificity.
 
 The layered architecture is the physical materialization of the core principles defined in Chapter 1. It enforces the separation of concerns and the Amnesia Heuristic not through developer discipline, but through a strict structural hierarchy.
 
-The numbering (Layer 0 to Layer 4) establishes a rigid dependency graph and the logical flow of data from raw physical values to specific UI implementations. It does not dictate CSS selector specificity, but strictly governs the level of semantic abstraction and determines which layer is authorized to consume tokens from another.
+The numbering (Layer 0 to Layer 5) establishes a rigid dependency graph and the logical flow of data from raw physical values to specific UI implementations. It does not dictate CSS selector specificity, but strictly governs the level of semantic abstraction and determines which layer is authorized to consume tokens from another.
 
 ### 2.1 Layer 0: Primitives
 
@@ -157,6 +158,12 @@ This layer is strictly quarantined and intentionally kept minimal. It contains o
 
 Any addition to this layer must pass a strict architectural test: utility classes must govern invisible behavior or pure structural flow. They are forbidden from carrying any visual payload (such as colors, typographic overrides, or hardcoded margins). If a UI element requires a visual override, the solution must be engineered within the Layer 3 component API, never patched here.
 
+### 2.6 Layer 5: UI Primitives
+
+This layer holds the anatomy that Dusk's interfaces share regardless of the framework they are written with: buttons, fields, cards and groups, key-value lists, data rows, status badges and the test network strip. Each file in `src/5-ui-primitives` is a plain class primitive, and it is the single definition of that anatomy: the `@duskit/ui` components import these files instead of restating them, and applications without Svelte use the classes directly.
+
+The primitives obey the same contract as any other component (see [Chapter 3](#3-the-contract-boundary) and [Chapter 6](#6-component-anatomy--conventions)): they consume Layer 3 tokens only, keep their state in private `--_` properties, and are named with the `dusk-block__element--modifier--value` pattern. They are not part of `main.css`, as an application pays only for the primitives it imports. `primitives.css` bundles all of them with the tokens they need (Layers 0, 1 and 3), and a test guarantees that this entry point stays self-contained.
+
 <p align="right"><a href="#toc">[back to TOC]</a></p>
 
 ## 3. The Contract Boundary
@@ -194,7 +201,7 @@ This boundary naturally divides the engineering workflow into isolated domains, 
 
 When a Component Author realizes a required Layer 3 token does not exist, they must never bypass the system by hardcoding physical values or pulling directly from Layer 1. Instead, they should follow a strict protocol depending on their environment:
 
-- **Internal Development (`@duskit/components`):**
+- **Internal Development (`@duskit/ui`):**
   If the developer is writing a component directly within the monorepo, they should propose the new Layer 3 contract within their Pull Request. This PR must explicitly modify the `@duskit/css` package to include the new token, allowing the Theme Author to review and assign the appropriate Layer 1 intent.
 
 - **External Development (Consumer Applications):**
