@@ -460,5 +460,28 @@ export default {
       testAgainst: ["--text-accent-secondary-color"],
       tokens: ["--text-accent-primary-color"],
     },
+    // Subtle text can sit on fields, valid or invalid (e.g. a placeholder).
+    {
+      algorithm: "WCAG21",
+      description:
+        "Ensure subtle text maintains a 4.5:1 contrast ratio against all surface layers and against valid and invalid fields.",
+      minimumRatio: 4.5,
+      testAgainst: [
+        "--background-color",
+        "--surface-color",
+        "--surface-embedded-color",
+        "--surface-layer-color",
+        "--status-error-subtle-color",
+      ],
+      tokens: ["--text-subtle-color"],
+    },
+    {
+      algorithm: "Lstar",
+      description:
+        "Ensure subtle text sits at least a calm step (2.5 Lstar) from muted text, so the three text strengths stay apart.",
+      minimumRatio: 2.5,
+      testAgainst: ["--on-neutral-subtle-color"],
+      tokens: ["--text-subtle-color"],
+    },
   ],
 };

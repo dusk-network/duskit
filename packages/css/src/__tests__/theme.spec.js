@@ -278,6 +278,25 @@ describe("Theme consistency", async () => {
     );
   });
 
+  describe("Motion", () => {
+    it("should give the durations in milliseconds, fast before base, and the easings as cubic Bézier curves", () => {
+      const tokens = theme[":root"];
+      const duration = (/** @type {string} */ prop) =>
+        Number(/^(\d+)ms$/.exec(tokens[prop])?.[1]);
+
+      expect(duration("--motion-fast")).toBeGreaterThan(0);
+      expect(duration("--motion-base")).toBeGreaterThan(
+        duration("--motion-fast"),
+      );
+
+      for (const prop of ["--motion-ease", "--motion-ease-exit"]) {
+        expect(tokens[prop]).toMatch(
+          /^cubic-bezier\((-?[\d.]+,\s*){3}-?[\d.]+\)$/,
+        );
+      }
+    });
+  });
+
   describe("Contrast and Accessibility", async () => {
     const rawColorsCss = await readFile(
       "./src/0-primitives/colors.css",

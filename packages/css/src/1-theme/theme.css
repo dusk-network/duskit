@@ -110,6 +110,13 @@
   --text-accent-primary-color: var(--blue-600);
   --text-accent-secondary-color: var(--grey-950);
 
+  /*
+   * Subtle text: the third strength, a step behind the muted one
+   * (`--on-neutral-subtle-color`), for column heads, hints and
+   * placeholders. It keeps 4.5:1 on every surface and on fields.
+   */
+  --text-subtle-color: var(--grey-600);
+
   /* ----------------------------------------
    2. TYPOGRAPHY
   ---------------------------------------- */
@@ -122,7 +129,8 @@
   --text-heading-small-text-weight: 500;
 
   /* Font families */
-  --mono-font-family: "Soehne Mono", monospace;
+  --mono-font-family:
+    "Soehne Mono", ui-monospace, "SF Mono", menlo, consolas, monospace;
   --sans-font-family: "Soehne", "Helvetica Neue", helvetica, arial, sans-serif;
 
   /**
@@ -180,6 +188,7 @@
   );
 
   /* Semantic body sizes */
+  --text-body-xs: var(--size-optical-11);
   --text-body-sm: var(--size-optical-14);
   --text-body-md: var(--size-optical-16);
   --text-body-lg: var(--size-optical-18);
@@ -254,6 +263,18 @@
   --focus-ring-offset: calc(var(--border-width-md) * -1);
   --focus-ring-style: solid;
   --focus-ring-width: var(--border-width-md);
+
+  /*
+   * Motion: fast for feedback and for every exit, base for anything that
+   * arrives or opens; arrivals ease out, exits ease in. The durations also
+   * carry fades and colour changes, so they stay under
+   * `prefers-reduced-motion`: what travels or resizes is gated by that
+   * media query where it is declared.
+   */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-ease-exit: cubic-bezier(0.32, 0, 0.67, 0);
 }
 
 :root.dark {
@@ -353,6 +374,9 @@
    */
   --text-accent-primary-color: var(--blue-400);
   --text-accent-secondary-color: var(--grey-50);
+
+  /* Subtle text: see the light theme */
+  --text-subtle-color: var(--grey-400);
 
   /* ----------------------------------------
    5. INTERACTION & A11Y

@@ -10,12 +10,30 @@
   /* Text stepping back from the one around it (e.g. labels, captions) */
   --layout-muted-text-color: var(--on-neutral-subtle-color);
 
+  /* Text a step further back (e.g. column heads, hints, timestamps) */
+  --layout-subtle-text-color: var(--text-subtle-color);
+
   /* --- Boundaries --- */
   --layout-boundary-subtle-color: var(--neutral-subtle-color);
   --layout-boundary-strong-color: var(--neutral-strong-color);
   --layout-boundary-context-color: oklch(from currentcolor l c h / 30%);
   --layout-boundary-accent-primary-color: var(--text-accent-primary-color);
   --layout-boundary-accent-secondary-color: var(--text-accent-secondary-color);
+
+  /*
+   * Translucent hairlines that read the same on any surface: the plain one
+   * between rows, the strong one around a box or under a column head.
+   */
+  --layout-boundary-hairline-color: color-mix(
+    in srgb,
+    var(--on-background-color) 9%,
+    transparent
+  );
+  --layout-boundary-hairline-strong-color: color-mix(
+    in srgb,
+    var(--on-background-color) 15%,
+    transparent
+  );
 
   /* --- Layout box anatomy (generic) --- */
   --layout-box-radius-pill-size: var(--border-radius-pill);
