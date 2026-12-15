@@ -1,5 +1,29 @@
 # @duskit/css
 
+## 3.0.0
+
+### Major Changes
+
+- [#396](https://github.com/dusk-network/duskit/pull/396) [`9242f4b`](https://github.com/dusk-network/duskit/commit/9242f4bbdd025d448f7178d91ef9620dfef05a84) Thanks [@HDauven](https://github.com/HDauven)! - Add the UI primitives: plain classes for buttons, fields, cards, groups, key-value lists, data rows, status badges and the test network strip.
+
+  - `@duskit/css/primitives.css` is a self-contained entry point with the tokens and all the primitives, without reset, base element rules or font faces. `@duskit/css/primitives/*` exposes the single primitives, which the `@duskit/ui` components are built on.
+  - New tokens: the `--violet-50`, `--violet-300`, `--violet-600` and `--violet-950` colours, `--testnet-subtle-color` and `--on-testnet-subtle-color` in both themes, the `--feedback-testnet-*` contract and `--layout-muted-text-color`.
+  - Removed the tokens that no component or application used: `--size-px-1`, `--size-px-2`, `--size-px-3`, `--size-px-4`, `--size-px-8`, `--size-px-16`, `--feedback-label-text-*`, `--feedback-indicator-alert-*` and `--layout-title-text-*`.
+
+### Minor Changes
+
+- [#397](https://github.com/dusk-network/duskit/pull/397) [`ae38918`](https://github.com/dusk-network/duskit/commit/ae38918a93997ae34369cdd09a68b42cd8285ae4) Thanks [@HDauven](https://github.com/HDauven)! - Add the calm tokens that the Dusk apps define for themselves, so they can drop their local copies.
+
+  - Motion, in the theme: `--motion-fast` (120ms) for feedback and every exit, `--motion-base` (200ms) for what arrives or opens, and the `--motion-ease` and `--motion-ease-exit` curves.
+  - Subtle text, the third strength after the default and the muted one: `--text-subtle-color` in both themes, on the new `--grey-600` and `--grey-400` primitives, and its `--layout-subtle-text-color` contract. It keeps 4.5:1 on every surface and on valid and invalid fields.
+  - Translucent hairlines over any surface: `--layout-boundary-hairline-color` and `--layout-boundary-hairline-strong-color`.
+  - A monospace option for data labels, as small capitals a little apart: `--display-label-mono-text-family`, `--display-label-mono-text-size` and `--display-label-mono-text-letter-spacing`, on the new `--text-body-xs` size and `--size-optical-11` primitive.
+  - `--mono-font-family` falls back to the system monospace fonts before the generic `monospace`.
+
+### Patch Changes
+
+- [#397](https://github.com/dusk-network/duskit/pull/397) [`ae38918`](https://github.com/dusk-network/duskit/commit/ae38918a93997ae34369cdd09a68b42cd8285ae4) Thanks [@HDauven](https://github.com/HDauven)! - Text field placeholders, including those of `@duskit/ui`'s `Textbox`, take the subtle text colour at full opacity through the new `--interactive-field-placeholder-text-color` contract. The text colour at half opacity they had fell below 4.5:1 in the light theme and on invalid fields.
+
 ## 2.1.0
 
 ### Minor Changes
