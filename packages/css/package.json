@@ -43,7 +43,7 @@
     "typecheck:watch": "tsc --watch --project tsconfig.json"
   },
   "type": "module",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "devDependencies": {
     "colorjs.io": "0.6.1",
     "eslint": "9.39.4",
