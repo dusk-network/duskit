@@ -40,6 +40,7 @@
    and line heights. Free from rigid layout grid
    constraints.
   ---------------------------------------------------- */
+  --size-optical-11: 0.6875rem;
   --size-optical-12: 0.75rem;
   --size-optical-14: 0.875rem;
   --size-optical-16: 1rem;

@@ -91,6 +91,7 @@
   --interactive-field-bg-color: var(--surface-embedded-color);
   --interactive-field-border-color: var(--neutral-strong-color);
   --interactive-field-text-color: var(--on-surface-embedded-color);
+  --interactive-field-placeholder-text-color: var(--text-subtle-color);
 
   /* Invalid */
   --interactive-field-invalid-bg-color: var(--status-error-subtle-color);

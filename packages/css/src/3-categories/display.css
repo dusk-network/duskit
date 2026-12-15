@@ -49,6 +49,11 @@
   --display-label-text-size: var(--text-body-sm);
   --display-label-text-letter-spacing: normal;
 
+  /* Monospace label option: small capitals, a little apart */
+  --display-label-mono-text-family: var(--mono-font-family);
+  --display-label-mono-text-size: var(--text-body-xs);
+  --display-label-mono-text-letter-spacing: 0.08em;
+
   /* Content for data structures (e.g., table cells, stat values) */
   --display-text-family: var(--sans-font-family);
   --display-text-size: var(--text-body-md);
